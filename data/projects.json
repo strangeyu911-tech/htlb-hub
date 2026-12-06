@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-05T01:48:10.969Z",
+ "generatedAt": "2026-12-06T00:59:20.719Z",
  "upstream": {
   "repo": "eternity4719/HowToLiveBetter",
   "readmeRaw": "https://raw.githubusercontent.com/eternity4719/HowToLiveBetter/main/README.md",
@@ -273,14 +273,14 @@
    "ownVersion": "5611283dc9421f2b8510399554d78519a6b10bc1",
    "ownVersionShort": "5611283d",
    "ownVersionDate": "2026-11-30 18:02:39 +0800",
-   "ownGeneratedAt": "2026-12-04T11:02:07Z",
+   "ownGeneratedAt": "2026-12-05T03:38:07Z",
    "sitemapLastmod": null,
    "sitemapUrls": null,
    "carriedFrom": null,
    "evidence": [
-    "data/stats.json 自带 upstream_commit=5611283d、synced_at=2026-12-04T11:02:07Z、entries=785（35 节）",
+    "data/stats.json 自带 upstream_commit=5611283d、synced_at=2026-12-05T03:38:07Z、entries=785（35 节）",
     "产物文件：data/stats.json",
-    "仓库最后提交 2026-12-04T11:02",
+    "仓库最后提交 2026-12-05T03:38",
     "该条数首次出现在上游是 1b03ea88（2026-11-29 14:51）"
    ],
    "ok": 3,
@@ -320,14 +320,14 @@
    "ownVersionShort": "2e130ee6",
    "ownVersionDate": "2026-11-28 09:13:46 +0800",
    "ownGeneratedAt": null,
-   "sitemapLastmod": "2026-12-04T00:00:00.000Z",
+   "sitemapLastmod": "2026-12-05T00:00:00.000Z",
    "sitemapUrls": 835,
    "carriedFrom": null,
    "evidence": [
     "sync/fingerprint.json 自带 commit=2e130ee6、count=774，另有逐条哈希 774 条",
     "仓库同时带 tools/check_drift.py 与 tools/check_verbatim.py —— 该项目自带上游漂移检测与逐字校验",
     "产物文件：sync/fingerprint.json",
-    "sitemap（/sitemap.xml）：835 个 URL，lastmod 最新 2026-12-04（共 835 个 lastmod，已取最大值）",
+    "sitemap（/sitemap.xml）：835 个 URL，lastmod 最新 2026-12-05（共 835 个 lastmod，已取最大值）",
     "页面文案自述 785 条（全文出现的其他数字：785 / 123）—— 仅作交叉参考，不是实测"
    ],
    "ok": 3,
@@ -368,11 +368,11 @@
    "ownGeneratedAt": null,
    "sitemapLastmod": null,
    "sitemapUrls": null,
-   "carriedFrom": "2026-12-03T20:15:14.827Z",
+   "carriedFrom": "2026-12-05T01:48:10.604Z",
    "evidence": [
     "data/home.json 取不到: HTTP 403",
     "页面取不到: HTTP 403",
-    "⚠️ 本轮探针被挡（WAF / 网络），**沿用上次实测值 772 条**（来自 2026-12-03T20:15:14 那次运行）",
+    "⚠️ 本轮探针被挡（WAF / 网络），**沿用上次实测值 772 条**（来自 2026-12-05T01:48:10 那次运行）",
     "该条数首次出现在上游是 d2de3fc8（2026-11-04 14:29）"
    ],
    "ok": 3,
@@ -490,8 +490,8 @@
    ],
    "gate": "不用注册 · 没有广告 · 非官方英文翻译",
    "status": "lag",
-   "basis": "carried",
-   "confidence": "medium",
+   "basis": "measured",
+   "confidence": "high",
    "actualEntries": 767,
    "selfDeclared": null,
    "selfDeclaredFrom": null,
@@ -505,11 +505,11 @@
    "ownGeneratedAt": null,
    "sitemapLastmod": null,
    "sitemapUrls": null,
-   "carriedFrom": "2026-12-03T20:15:14.827Z",
+   "carriedFrom": null,
    "evidence": [
-    "目录树取不到: HTTP 403",
+    "读它自己的 book/（34 个英文文件，取到 34 个）按官方口径数出 ### 标题 767 条",
+    "它 README 里自动生成的徽章写 Rules-767 → 与逐文件实测（767）完全一致，两条独立信号闭环",
     "仓库最后提交 2026-11-03T09:24",
-    "⚠️ 本轮探针被挡（WAF / 网络），**沿用上次实测值 767 条**（来自 2026-12-03T20:15:14 那次运行）",
     "该条数首次出现在上游是 f38cb6ae（2026-10-19 12:55）"
    ],
    "ok": 3,
