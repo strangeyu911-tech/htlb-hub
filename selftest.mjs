@@ -11,7 +11,22 @@ import worker from './deploy/worker.js';
 
 // ⚠️ 期望的项目数一律从数据文件读，别写死 —— 上游 衍生项目.md 加一项就假失败一次
 const DIR = path.dirname(fileURLToPath(import.meta.url));
-const N = JSON.parse(fs.readFileSync(path.join(DIR, 'data', 'projects.json'), 'utf8')).projects.length;
+const PROJECTS = JSON.parse(fs.readFileSync(path.join(DIR, 'data', 'projects.json'), 'utf8')).projects;
+const N = PROJECTS.length;
+
+// ⚠️ 挑样本项目也必须从数据里按状态挑，不能写死 slug ——
+//    2026-12-18 踩过：写死 `llzx373-betterlifeapp` 当落后样本、`mittsommer-daily-life-tip`
+//    当运行时样本，结果一个被网络挡掉降级、一个改了实现写法，自检就假失败 2 项。
+//    状态会变，样本就该跟着数据走。
+const pickBy = (status) => PROJECTS.find((p) => p.status === status) || null;
+const SAMPLE = {
+  sync: pickBy('sync'),
+  lag: pickBy('lag'),
+  runtime: pickBy('runtime'),
+  fixed: pickBy('fixed'),
+  subset: pickBy('subset'),
+  unknown: pickBy('unknown'),
+};
 
 // 假的 KV + 回灌密钥：让 ingest 这条链路能在本地被真正跑通
 const KVSTORE = new Map();
@@ -79,18 +94,22 @@ const check = (name, cond, extra = '') => {
 
 // 2) 动态 badge
 {
-  const r = await fetch(base + '/badge/howtolivebetter-net.svg');
+  // 样本从数据里挑（没有 sync 项目就退回第一个），不写死 slug
+  const p = SAMPLE.sync || PROJECTS[0];
+  const r = await fetch(base + '/badge/' + p.slug + '.svg');
   const t = await r.text();
-  check('GET /badge/howtolivebetter-net.svg → 200', r.status === 200, 'status=' + r.status);
+  check(`GET /badge/${p.slug}.svg → 200`, r.status === 200, 'status=' + r.status);
   check('内容类型是 SVG', /svg/.test(r.headers.get('content-type') || ''), r.headers.get('content-type'));
   check('是合法 SVG', t.startsWith('<svg') && t.includes('</svg>'));
   check('带长缓存头', /max-age=\d+/.test(r.headers.get('cache-control') || ''), r.headers.get('cache-control'));
   console.log('     内容: ' + t.replace(/<[^>]+>/g, '|').replace(/\|+/g, ' ').trim().slice(0, 90));
 }
-{
-  const r = await fetch(base + '/badge/llzx373-betterlifeapp.svg');
+if (SAMPLE.lag) {
+  const r = await fetch(base + '/badge/' + SAMPLE.lag.slug + '.svg');
   const t = await r.text();
-  check('落后项目的 badge 显示「落后」', /落后/.test(t));
+  check('落后项目的 badge 显示「落后」（' + SAMPLE.lag.slug + '）', /落后/.test(t));
+} else {
+  check('存在至少一个「落后」项目可供取样', false, '数据里没有 status=lag 的项目');
 }
 {
   const r = await fetch(base + '/badge/not-a-real-project.svg');
@@ -179,13 +198,32 @@ const check = (name, cond, extra = '') => {
   check('未知 slug 不会出现在 /api/status.json 里', j.projects.every((p) => p.slug && p.name));
 }
 {
-  // 徽章文案：固定快照 / 运行时 / 未标注 三种都必须与「落后」区分开
-  const r1 = await fetch(base + '/badge/robineo2045-comics.svg');
-  const t1 = await r1.text();
-  check('固定快照 badge 文案', /固定快照/.test(t1), t1.replace(/<[^>]+>/g, '|').replace(/\|+/g, ' ').trim().slice(0, 60));
-  const r2 = await fetch(base + '/badge/mittsommer-daily-life-tip.svg');
-  const t2 = await r2.text();
-  check('运行时 badge 文案', /运行时跟随上游/.test(t2), t2.replace(/<[^>]+>/g, '|').replace(/\|+/g, ' ').trim().slice(0, 60));
+  // 徽章文案：固定快照 / 运行时 / 精选子集 / 未标注 都必须与「落后」区分开。
+  // 样本一律从数据里按状态挑 —— 写死 slug 会在项目状态变化时假失败（2026-12-18 踩过）。
+  const strip = (s) => s.replace(/<[^>]+>/g, '|').replace(/\|+/g, ' ').trim().slice(0, 60);
+  const cases = [
+    ['fixed', '固定快照', '固定快照 badge 文案'],
+    ['runtime', '运行时跟随上游', '运行时 badge 文案'],
+    ['subset', '精选', '精选子集 badge 文案'],
+  ];
+  for (const [status, word, label] of cases) {
+    const p = SAMPLE[status];
+    if (!p) {
+      // 数据里暂时没有这类项目就不该硬失败 —— 它是「当前没有」，不是「坏了」
+      console.log('  ⏭  ' + label + '  （数据里暂无 status=' + status + ' 的项目，跳过）');
+      continue;
+    }
+    const r = await fetch(base + '/badge/' + p.slug + '.svg');
+    const t = await r.text();
+    check(label + '（' + p.slug + '）', new RegExp(word).test(t) && !/落后/.test(t), strip(t));
+  }
+  if (SAMPLE.subset) {
+    // 精选子集最容易出错的地方：它的条数不能被拿去和上游相减
+    const r = await fetch(base + '/api/status.json');
+    const j = await r.json();
+    const p = j.projects.find((x) => x.slug === SAMPLE.subset.slug);
+    check('精选子集不算落后（lag 为空）', p && p.status === 'subset' && p.lag == null, p ? 'status=' + p.status + ' lag=' + p.lag : '没找到该项目');
+  }
 }
 
 await new Promise((r) => server.close(r));

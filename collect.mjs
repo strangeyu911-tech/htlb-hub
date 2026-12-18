@@ -57,13 +57,7 @@ function req(url, { timeout = 18000, maxRedirect = 4, method = 'GET' } = {}) {
           const chunks = [];
           let total = 0;
           const CAP = 400 * 1024;
-          res.on('data', (c) => {
-            if (total < CAP) {
-              chunks.push(c);
-              total += c.length;
-            }
-          });
-          res.on('end', () =>
+          const doneWith = (truncated) =>
             finish({
               ok: true,
               status: res.statusCode,
@@ -72,9 +66,22 @@ function req(url, { timeout = 18000, maxRedirect = 4, method = 'GET' } = {}) {
               server: res.headers['server'] || '',
               len: res.headers['content-length'] || '',
               body: Buffer.concat(chunks).toString('utf8'),
-              truncated: total >= CAP,
-            })
-          );
+              truncated,
+            });
+          res.on('data', (c) => {
+            if (total < CAP) {
+              chunks.push(c);
+              total += c.length;
+            }
+            // ⚠️ 读够 CAP 就收工，别等 'end'。可达性问的是「能不能打开」，不是「整页能不能下完」。
+            //    2026-12-18 踩过：单文件阅读页的首页是一个 3.4 MB 的单文件，本机 120 秒只下到 32 KB，
+            //    等 'end' 必然超时 → 明明能打开，却被记成「0/3 通」。
+            if (total >= CAP) {
+              res.destroy();
+              doneWith(true);
+            }
+          });
+          res.on('end', () => doneWith(total >= CAP));
         }
       );
       r.on('timeout', () => {
@@ -134,6 +141,15 @@ const DERIVED = [
   { id: 'sinyu1012/shiye-tab', name: '拾页 Shiye Tab', author: 'sinyu1012', kind: 'Chrome 插件', ghRepo: 'sinyu1012/shiye-tab', note: '新标签页随机显示一条建议，可放 GitHub 周榜和 RSS；不用注册（MIT）' },
   { id: 'sin0317/htlb-dataset', name: '结构化数据集', author: 'sin0317', kind: '数据集', ghRepo: 'sin0317/htlb-dataset', note: '全书条目解析成 JSON/CSV/SQLite，每天自动同步（正文 CC BY 4.0，代码 MIT）' },
   { id: 'robiNeo2045/comics', name: '四格漫画 PDF', author: 'robiNeo2045', kind: '漫画', ghRepo: 'robiNeo2045/HowToLiveBetter', note: '基于 2026-10-03 PDF 快照，34 章 654 条，固定快照不自动同步（CC BY 4.0）' },
+  // ── 2026-12-18 补录：上游 衍生项目.md 已收 26 项，本地此前停在 18 项（漏了下面 8 项）──
+  { id: 'cdyforever.github.io/how-to-live-better', name: '单文件阅读页', author: 'cdyforever', kind: '网站', url: 'https://cdyforever.github.io/how-to-live-better/', ghRepo: 'cdyforever/how-to-live-better', note: '把全书渲染成零外部资源的单个 HTML 文件，双击即开、断网可读；支持关键词搜索、只看 A 级证据、只看说人话，带目录联动、明暗主题和手机适配，每天北京时间 06:00 自动拉上游重新生成；不用注册、没有广告' },
+  { id: 'livebetter2026.cn', name: '人生第二幕装备库', author: '公众号「人生第二幕2026」', kind: '网站', url: 'https://livebetter2026.cn/', note: '从全书挑出 78 条，按人生阶段、生活领域和处境交叉浏览，附一份人生盘点问卷生成个人清单，另有分阶段的一页纸行动清单；不用注册、没有广告，打包下载的原稿要在公众号里领取，内容停在 2026-10-21 的版本' },
+  { id: 'www.heigeai.com/live', name: '随身读', author: 'HeiGeAi', kind: '网站', url: 'https://www.heigeai.com/live/', ghRepo: 'HeiGeAi/heige-suishendu', note: '手机阅读站：打开就是目录，按处境、按换回什么找条目，记得读到哪，读过的条目原书改了会提醒，全书存进手机后断网也能读；不用注册、没有广告' },
+  { id: 'life.githsoft.com', name: 'Sống Đáng Giá（越南语）', author: 'tackelua', kind: '网站', url: 'https://life.githsoft.com/', ghRepo: 'tackelua/how-to-live-better-vi', note: '越南语阅读站：把两份越南语译本合在一起读，支持不带声调的越南语搜索和筛选，能收藏、导出、生成分享图片，另有越南常见误区小测验和按越南规定算的离职补偿、个税计算器；不用注册、没有广告（正文 CC BY 4.0，代码 MIT），非官方翻译' },
+  { id: 'xiedandan.github.io/LifeGuideMiniProgram', name: '高性价比人生指南攻略', author: 'xiedandan', kind: '小程序', url: 'https://xiedandan.github.io/LifeGuideMiniProgram/', ghRepo: 'xiedandan/LifeGuideMiniProgram', note: '微信小程序：分类、收藏、每日一条、全文搜索，可按个人情况、性价比、证据等级和三项成本筛选，带生活自查，离线可用；不用注册、没有广告' },
+  { id: 'xiaxiangyun/LifeGuide', name: '高性价比LifeGuide', author: 'xiaxiangyun', kind: '小程序', gh: 'xiaxiangyun', note: '微信小程序（微信里搜「高性价比LifeGuide」）：浏览和筛选条目，能把条目一键设成习惯或待办；内置的条目是较早的版本' },
+  { id: 'ziqi-wlb/live_better', name: '高性价比人生笔记', author: 'ziqi-wlb', kind: '小程序', ghRepo: 'ziqi-wlb/live_better', note: '微信小程序：按性价比、证据等级、三项成本和适用人群筛选，可以只看有争议的条目，收藏后按准备做、进行中、已完成记清单；不用注册、没有广告，不联网，数据只存在手机上' },
+  { id: 'fang6082/howtolivebetter-workbuddy-skill', name: 'WorkBuddy 技能包', author: 'fang6082', kind: 'AI 技能', ghRepo: 'fang6082/howtolivebetter-workbuddy-skill', note: 'WorkBuddy 技能：全书正文内嵌在技能包里，问人生决策时先查书再回答，注明第几节第几条、成本、收益和证据等级；不用注册、没有广告' },
 ];
 
 const out = { generatedAt: new Date().toISOString(), upstream: {}, derived: [] };
@@ -173,7 +189,19 @@ out.upstream.fingerprint = rd.ok
 console.log('上游:', JSON.stringify(out.upstream, null, 1));
 
 // ── 逐项采集 ──
-for (const d of DERIVED) {
+/**
+ * 只重跑指定项目：`node collect.mjs <id 或名字片段> …`
+ * 其余项目沿用 data/audit.json 里已有的记录（写回时按原顺序合并，上游块也保留原来的）。
+ * 用途：某个站的探针结果不对劲、只想重测它一个（比如 3.4 MB 单文件站被记成 0/3 通）。
+ */
+const ONLY = process.argv.slice(2);
+const targets = ONLY.length ? DERIVED.filter((d) => ONLY.some((k) => d.id.includes(k) || d.name.includes(k))) : DERIVED;
+if (ONLY.length) {
+  if (!targets.length) throw new Error('没有匹配到任何项目：' + ONLY.join('、'));
+  console.log(`只重测 ${targets.length} 项：${targets.map((t) => t.id).join('、')}\n`);
+}
+
+for (const d of targets) {
   const rec = { ...d, probes: [], gh: null, signals: [] };
   const target = d.url || (d.ghRepo ? `https://github.com/${d.ghRepo}` : null);
   if (target) {
@@ -205,5 +233,20 @@ for (const d of DERIVED) {
   console.log(`${okn}/3  ${d.id}  ${rec.probes.map((p) => (p.ok ? p.status : p.err)).join(',')}  ${rec.gh ? 'gh: ' + rec.gh.pushed_at : ''}`);
 }
 
-fs.writeFileSync(OUT, JSON.stringify(out, null, 1), 'utf8');
+let final = out;
+if (ONLY.length) {
+  let prev = null;
+  try {
+    prev = JSON.parse(fs.readFileSync(OUT, 'utf8'));
+  } catch {}
+  if (!prev || !Array.isArray(prev.derived)) throw new Error('没有可合并的 data/audit.json，不能只重测部分项目');
+  const fresh = new Map(out.derived.map((r) => [r.id, r]));
+  const merged = prev.derived.map((r) => fresh.get(r.id) || r);
+  for (const r of out.derived) if (!merged.some((p) => p.id === r.id)) merged.push(r);
+  // 上游块保留原来的：只重测一个站时没必要把上游信息也刷一遍，刷挂了反而把好数据覆盖成 null
+  final = { ...prev, generatedAt: new Date().toISOString(), upstream: prev.upstream, derived: merged };
+  console.log(`合并：重测 ${out.derived.length} 项，沿用 ${merged.length - out.derived.length} 项`);
+}
+
+fs.writeFileSync(OUT, JSON.stringify(final, null, 1), 'utf8');
 console.log('\n已写出: ' + OUT);

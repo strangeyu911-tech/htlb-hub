@@ -76,12 +76,16 @@ async function getData(env) {
 }
 
 /** 算「落后多少条」：实测优先，自述次之；用实时上游条目数重算。
- *  ⚠️ 三种非条数型状态必须在这里显式短路，否则会被当成「未标注」：
- *     runtime = 运行时拉上游（不存在落后）；fixed = 作者声明固定快照。 */
+ *  ⚠️ 四种非条数型状态必须在这里显式短路，否则会被当成「未标注」：
+ *     runtime = 运行时拉上游（不存在落后）；fixed = 作者声明固定快照；
+ *     subset  = 作者有意只挑一部分（精选子集），拿它的条数去减上游会得出假结论。 */
 function statusOf(p, upEntries) {
   if (p.status === 'runtime') return { kind: 'runtime', lag: null, n: null };
   if (p.status === 'fixed') {
     return { kind: 'fixed', lag: null, n: p.actualEntries != null ? p.actualEntries : p.selfDeclared != null ? p.selfDeclared : null };
+  }
+  if (p.status === 'subset') {
+    return { kind: 'subset', lag: null, n: p.actualEntries != null ? p.actualEntries : p.selfDeclared != null ? p.selfDeclared : null };
   }
   const n = p.actualEntries != null ? p.actualEntries : p.selfDeclared != null ? p.selfDeclared : null;
   if (n == null) return { kind: 'unknown', lag: null, n: null };
@@ -93,6 +97,7 @@ function badgeFor(p, upEntries) {
   const s = statusOf(p, upEntries);
   if (s.kind === 'runtime') return badge('高性价比人生指南', '运行时跟随上游', '#1d9e75');
   if (s.kind === 'fixed') return badge('高性价比人生指南', '固定快照 ' + s.n + ' 条', '#888780');
+  if (s.kind === 'subset') return badge('高性价比人生指南', '精选 ' + s.n + ' 条', '#888780');
   if (s.kind === 'unknown') return badge('高性价比人生指南', '版本未标注', '#a32d2d');
   if (s.kind === 'sync') return badge('高性价比人生指南', '已同步 · ' + s.n + ' 条', '#1d9e75');
   return badge('高性价比人生指南', '落后 ' + s.lag + ' 条 · ' + s.n + '/' + upEntries, '#ba7517');
@@ -198,7 +203,9 @@ function statusPayload(data, live) {
       badge: ORIGIN + '/badge/' + p.slug + '.svg',
     };
   });
-  const withN = norm.filter((p) => p.entries != null);
+  // maxLag 只看真正「落后」的项目：精选子集 / 固定快照 / 运行时 的 entries 也有值，
+  // 但它们的 lag 恒为 null，本来就进不了 max（`p.lag || 0` 会把 null 变成 0，安全）。
+  const withN = norm.filter((p) => p.entries != null && p.status === 'lag');
   return {
     generatedAt: data.generatedAt,
     servedAt: new Date().toISOString(),
@@ -222,6 +229,7 @@ function statusPayload(data, live) {
       selfDeclaredOnly: norm.filter((p) => p.actualEntries == null && p.selfDeclared != null).length,
       runtime: norm.filter((p) => p.status === 'runtime').length,
       fixed: norm.filter((p) => p.status === 'fixed').length,
+      subset: norm.filter((p) => p.status === 'subset').length,
       synced: norm.filter((p) => p.status === 'sync').length,
       lagging: norm.filter((p) => p.status === 'lag').length,
       unknown: norm.filter((p) => p.status === 'unknown').length,
@@ -240,8 +248,9 @@ function badgeIndex(data, live) {
       const label =
         s.kind === 'runtime' ? '运行时跟随上游'
           : s.kind === 'fixed' ? '固定快照（作者声明不自动同步）'
-            : s.kind === 'unknown' ? '未标注版本'
-              : s.kind === 'sync' ? '已追平' : '落后 ' + s.lag + ' 条';
+            : s.kind === 'subset' ? '精选子集（作者有意只挑一部分）'
+              : s.kind === 'unknown' ? '未标注版本'
+                : s.kind === 'sync' ? '已追平' : '落后 ' + s.lag + ' 条';
       return (
         '<li><img src="/badge/' + p.slug + '.svg" height="20" alt="' + esc(p.name) + '"> ' +
         '<a href="' + esc(p.url) + '">' + esc(p.name) + '</a> <code>' + esc(p.slug) + '</code> · ' + label +

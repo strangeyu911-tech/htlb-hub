@@ -14,6 +14,21 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
+// 卡片缩略图目录。卡片渲染时就要用到（判断这张图在不在），
+// 所以不能等到写文件那一步才定义。
+const SHOT_DIR = path.join(DIR, 'site', 'shot');
+const hasShot = (slug) => fs.existsSync(path.join(SHOT_DIR, slug + '.webp'));
+/**
+ * 证据/备注这类「从数据里来的文本」进 HTML 之前必须转义。
+ * 2026-12-18 踩过：单文件阅读页的证据里写着「数 `<article class="card">` 得 785 条」，
+ * 原样塞进页面 → 浏览器把它当成一个真标签，页面上凭空多出第 27 张卡片。
+ */
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/**
+ * 备注/证据里用 `**强调**` 写重点（查证脚本和 CURATED 都这么写），
+ * 渲染时转成 <b>，别让星号原样漏到页面上。
+ */
+const fmt = (s) => esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
 const audit = JSON.parse(fs.readFileSync(path.join(DIR, 'data', 'audit.json'), 'utf8'));
 const eco = JSON.parse(fs.readFileSync(path.join(DIR, 'data', 'ecosystem.json'), 'utf8'));
 const ghProbe = JSON.parse(fs.readFileSync(path.join(DIR, 'data', 'github-probe.json'), 'utf8'));
@@ -75,6 +90,15 @@ const CURATED = {
   'sin0317/htlb-dataset': { tags: ['给 AI 用', '数据源'], gate: '开放数据（CC BY 4.0 / MIT）', note: '全量结构化数据集（JSON/CSV/SQLite），自称每日同步。' },
   'robiNeo2045/comics': { tags: ['能离线', '娱乐'], gate: '免费下载 · 无需注册 · 无广告', note: '四格漫画 PDF，把条目画出来。',
     verdict: 'fixed', verdictNote: '作者官方声明为固定快照、不打算自动同步 —— 这不是缺陷，是设计选择。' },
+  // ── 2026-12-18 补录的 8 项（上游 衍生项目.md 已收 26 项）──
+  'cdyforever.github.io/how-to-live-better': { tags: ['不用注册', '无广告', '能搜索', '能离线'], gate: '不用注册 · 没有广告', note: '整本书渲染成**一个 HTML 文件**，双击就能看、断网也能读；每天早上 6 点自动按上游重新生成。' },
+  'livebetter2026.cn': { tags: ['不用注册', '无广告', '能分享'], gate: '不用注册 · 没有广告 · 打包原稿需在公众号领取', note: '从全书里精选 78 条，按人生阶段和处境重新编排，附一份人生盘点问卷。' },
+  'www.heigeai.com/live': { tags: ['不用注册', '无广告', '能搜索', '能离线', '手机端'], gate: '不用注册 · 没有广告', note: '手机阅读站：按处境找条目，读过的条目原书改了会提醒，全书存进手机后断网也能读。' },
+  'life.githsoft.com': { tags: ['不用注册', '无广告', '能搜索', '能分享'], gate: '不用注册 · 没有广告 · 非官方越南语翻译', note: '越南语阅读站，合并了两份译本；另带越南常见误区小测验和按当地规定算的离职补偿、个税计算器。' },
+  'xiedandan.github.io/LifeGuideMiniProgram': { tags: ['手机端', '能搜索', '能离线'], gate: '不用注册 · 没有广告', note: '微信小程序：分类、收藏、每日一条、全文搜索，可按性价比与证据等级筛选。' },
+  'xiaxiangyun/LifeGuide': { tags: ['手机端'], gate: '微信内访问，无需注册', note: '微信小程序：浏览筛选条目，能把条目一键设成习惯或待办。' },
+  'ziqi-wlb/live_better': { tags: ['手机端', '能搜索', '能离线'], gate: '不用注册 · 没有广告 · 不联网', note: '微信小程序：可以只看有争议的条目，收藏后按准备做、进行中、已完成记清单。' },
+  'fang6082/howtolivebetter-workbuddy-skill': { tags: ['给 AI 用', '能离线'], gate: '不用注册 · 没有广告', note: 'WorkBuddy 技能包：全书正文内嵌，问人生决策时先查书再回答，并注明第几节第几条。' },
 };
 
 const V = {
@@ -82,9 +106,10 @@ const V = {
   runtime: { label: '运行时自动跟进', color: '#0f6e56', bg: '#e1f5ee' },
   lag: { label: '落后于上游', color: '#8a5300', bg: '#faeeda' },
   fixed: { label: '固定快照', color: '#5f5e5a', bg: '#f1efe8' },
+  subset: { label: '精选子集', color: '#5f5e5a', bg: '#f1efe8' },
   unknown: { label: '无版本信号', color: '#a32d2d', bg: '#fcebeb' },
 };
-const TYPE_ORDER = ['网站+MCP', '网站', '小程序', 'iOS App', 'Android App', 'macOS 小组件', 'Chrome 插件', '数据集', '漫画'];
+const TYPE_ORDER = ['网站+MCP', '网站', '小程序', 'iOS App', 'Android App', 'macOS 小组件', 'Chrome 插件', '数据集', 'AI 技能', '漫画'];
 
 /**
  * 每张卡的「落地入口」—— 让人能直接点进去，而不是先落到仓库再自己找。
@@ -101,6 +126,11 @@ const CTA = {
   },
   'sin0317/htlb-dataset': { link: 'https://github.com/sin0317/htlb-dataset', label: '在 GitHub 取数据' },
   'robiNeo2045/comics': { link: 'https://github.com/robiNeo2045/HowToLiveBetter/releases/latest', label: '下载漫画 PDF' },
+  // 2026-12-18 补录：小程序 / 技能包没有「直接打开」的入口，指到各自的落地页
+  'xiedandan.github.io/LifeGuideMiniProgram': { link: 'https://xiedandan.github.io/LifeGuideMiniProgram/', label: '看小程序介绍 / 扫码' },
+  'xiaxiangyun/LifeGuide': { link: 'https://github.com/xiaxiangyun', label: '看作者主页（微信里搜小程序名）' },
+  'ziqi-wlb/live_better': { link: 'https://github.com/ziqi-wlb/live_better', label: '看小程序说明 / 源码' },
+  'fang6082/howtolivebetter-workbuddy-skill': { link: 'https://github.com/fang6082/howtolivebetter-workbuddy-skill', label: '看技能包说明 / 源码' },
 };
 
 const rows = audit.derived.map((x) => {
@@ -111,12 +141,16 @@ const rows = audit.derived.map((x) => {
   const declared = measured != null ? measured : e.selfDeclared != null ? e.selfDeclared : null;
   const lag = declared == null ? null : Math.max(0, UP_COUNT - declared);
 
-  // ── 同步判定：人工覆盖 → 运行时跟随 → 有「条数」才算落后 → 其余算「无版本信号」──
+  // ── 同步判定：人工覆盖 → 运行时跟随 → 精选子集 → 有「条数」才算落后 → 其余算「无版本信号」──
   // ⚠️ 只有 sitemap lastmod、却没有条数的项目**不标落后** —— 否则「落后于上游」这个标签
   //    会落在一个其实算不出落差的项目上。Worker 侧同样只认条数，两边口径必须一致。
+  // ⚠️ `subset`（精选子集）必须在算 lag 之前短路：它的条数是作者有意挑的一部分，
+  //    和上游相减得到的不是「落后」而是设计选择（2026-12-18：人生第二幕装备库 78 条，
+  //    相减会得出「落后 707 条」这种假结论）。
   let verdict;
   if (c.verdict) verdict = c.verdict;
   else if (e.runtimeFetch || e.status === 'runtime') verdict = 'runtime';
+  else if (e.status === 'subset') verdict = 'subset';
   else if (declared == null) verdict = 'unknown';
   else if (lag === 0) verdict = 'sync';
   else verdict = 'lag';
@@ -158,6 +192,8 @@ const rows = audit.derived.map((x) => {
     lagDays: e.lagDays != null ? e.lagDays : null,
     lagEntries: e.lagEntries != null ? e.lagEntries : null,
     runtimeFetch: !!e.runtimeFetch,
+    subset: e.status === 'subset',
+    subsetNote: e.subsetNote || null,
     ownVersion: e.ownVersion || null,
     ownVersionShort: e.ownVersionShort || null,
     ownVersionDate: e.ownVersionDate || null,
@@ -179,8 +215,9 @@ const rows = audit.derived.map((x) => {
   };
 });
 
-// 排序：运行时/追平在前 → 落后（少→多）→ 无信号 → 固定快照
-const rankOf = (r) => (r.verdict === 'runtime' ? -3 : r.verdict === 'sync' ? -2 : r.verdict === 'fixed' ? 2 : r.verdict === 'unknown' ? 1 : 0);
+// 排序：运行时/追平在前 → 落后（少→多）→ 无信号 → 固定快照 / 精选子集
+const rankOf = (r) =>
+  r.verdict === 'runtime' ? -3 : r.verdict === 'sync' ? -2 : r.verdict === 'fixed' || r.verdict === 'subset' ? 2 : r.verdict === 'unknown' ? 1 : 0;
 rows.sort((a, b) => {
   const ra = rankOf(a);
   const rb = rankOf(b);
@@ -202,10 +239,10 @@ rows.sort((a, b) => {
  *      和下方卡片的「✅ 追平上游 765 条」当场对不上（2026-10-16 用户报的 bug）。
  *  正解 = **一个数组、含 0**：数字和名字都从它算，显示层再看 minLag 是否为 0 决定文案。
  *
- *  另外排除 `fixed`（固定快照）：「落后」对它是作者的设计选择、不是缺陷，卡片和明细表
- *  都不显示落后条数，排名里自然也不该出现 —— 否则会选出「落后最多 = 四格漫画（快照）」
+ *  另外排除 `fixed`（固定快照）与 `subset`（精选子集）：「落后」对它们是作者的设计选择、不是缺陷，
+ *  卡片和明细表都不显示落后条数，排名里自然也不该出现 —— 否则会选出「落后最多 = 四格漫画（快照）」
  *  这种与卡片自相矛盾的结论。 */
-const ranked = rows.filter((r) => r.lag != null && r.verdict !== 'fixed');
+const ranked = rows.filter((r) => r.lag != null && r.verdict !== 'fixed' && r.verdict !== 'subset');
 
 const stats = {
   total: rows.length,
@@ -216,6 +253,7 @@ const stats = {
   lag: rows.filter((r) => r.verdict === 'lag').length,
   unknown: rows.filter((r) => r.verdict === 'unknown').length,
   fixed: rows.filter((r) => r.verdict === 'fixed').length,
+  subset: rows.filter((r) => r.verdict === 'subset').length,
   measured: rows.filter((r) => r.actualEntries != null).length,
   selfDeclaredOnly: rows.filter((r) => r.actualEntries == null && r.selfDeclared != null).length,
   withOwnVersion: rows.filter((r) => r.ownVersion).length,
@@ -245,6 +283,7 @@ function badge(left, right, color) {
 }
 function badgeFor(r, upCount = UP_COUNT) {
   if (r.verdict === 'fixed') return badge('高性价比人生指南', `固定快照 ${r.declared} 条`, '#888780');
+  if (r.verdict === 'subset') return badge('高性价比人生指南', `精选 ${r.declared} 条`, '#888780');
   if (r.verdict === 'runtime') return badge('高性价比人生指南', '运行时跟随上游', '#1d9e75');
   if (r.declared == null) return badge('高性价比人生指南', '版本未标注', '#a32d2d');
   if (r.lag === 0) return badge('高性价比人生指南', `已同步 · ${r.declared} 条`, '#1d9e75');
@@ -256,6 +295,7 @@ const BASIS_LABEL = {
   carried: '上次实测值（本轮探针被该站 WAF 挡掉，未能复核）',
   'self-declared': '商店/页面自述（未实测）',
   runtime: '源码确认：运行时直接拉上游正文',
+  subset: '作者有意只挑一部分（精选子集），不参与同步对比',
   none: '无版本信号',
 };
 const CONF_LABEL = { high: '高', medium: '中', low: '低', none: '无' };
@@ -267,20 +307,28 @@ const cards = rows
     const lagBadge =
       r.verdict === 'fixed'
         ? `<span class="lag dim2">快照 ${r.declared} 条 · 作者声明不打算自动同步</span>`
-        : r.verdict === 'runtime'
-          ? `<span class="lag ok">♻️ 运行时拉上游正文 —— 不存在「落后」</span>`
-          : r.declared == null
-            ? `<span class="lag bad">❓ 找不到任何可核验的版本信号</span>`
-            : r.lag === 0
-              ? `<span class="lag ok">✅ 追平上游 ${UP_COUNT} 条</span>`
-              : `<span class="lag warn">⚠️ 落后 ${r.lag} 条<span class="dim">（${r.declared}/${UP_COUNT}）</span></span>`;
+        : r.verdict === 'subset'
+          ? `<span class="lag dim2">精选 ${r.declared} 条 · 作者有意只挑一部分，不算落后</span>`
+          : r.verdict === 'runtime'
+            ? `<span class="lag ok">♻️ 运行时拉上游正文 —— 不存在「落后」</span>`
+            : r.declared == null
+              ? `<span class="lag bad">❓ 找不到任何可核验的版本信号</span>`
+              : r.lag === 0
+                ? `<span class="lag ok">✅ 追平上游 ${UP_COUNT} 条</span>`
+                : `<span class="lag warn">⚠️ 落后 ${r.lag} 条<span class="dim">（${r.declared}/${UP_COUNT}）</span></span>`;
     const dn = r.lagDays == null ? '' : r.lagDays <= 0.05 ? ' · 内容时间 ≈ 上游最新' : ` · 内容大约停在 ${Math.round(r.lagDays * 10) / 10} 天前`;
+    // 缩略图：绝大多数项目都有「真实页面的一屏」。
+    // 例外是压根没有公开网页的项目（2026-12-18：xiaxiangyun 的微信小程序，只在微信里搜得到）——
+    // 这时不能留一个 404 的 <img>，也不能拿作者主页冒充项目截图，直接画一块说明牌。
+    const shotHtml = hasShot(r.slug)
+      ? `<a class="shot" href="${r.url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${SITE_ORIGIN}/shot/${r.slug}.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"></a>`
+      : `<div class="shot nshot" aria-hidden="true"><b>${r.kind}</b><span>${r.kind === '小程序' ? '没有公开网页 · 在微信里搜小程序名' : '该项目没有公开网页'}</span></div>`;
     // data-idx = 构建期排好的位次，「同步最新」排序直接还原它，避免加载后卡片顺序跳动；
     // data-lag：只有真正「落后 N 条」的项目才是正数，其余（运行时 / 已追平 / 无信号 /
     //           固定快照）一律 -1 —— 它们都不该参与「落后最多」的排名，否则排序结果
     //           会和卡片上「♻️ 不存在落后 / ✅ 追平 / 快照」的文案打架。
-    return `<article class="card" data-tags="${r.tags.join(',')}" data-idx="${i}" data-lag="${r.lag != null && r.verdict !== 'fixed' ? r.lag : -1}" data-speed="${r.avg}" data-type="${r.typeIdx}">
-  <a class="shot" href="${r.url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${SITE_ORIGIN}/shot/${r.slug}.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"></a>
+    return `<article class="card" data-tags="${r.tags.join(',')}" data-idx="${i}" data-lag="${r.lag != null && r.verdict !== 'fixed' && r.verdict !== 'subset' ? r.lag : -1}" data-speed="${r.avg}" data-type="${r.typeIdx}">
+  ${shotHtml}
   <div class="chead">
     <h3><a href="${r.url}" target="_blank" rel="noopener">${r.name}</a></h3>
     <span class="kind">${r.kind}</span>
@@ -291,11 +339,11 @@ const cards = rows
     ${lagBadge}
     <div class="fnote">${BASIS_LABEL[r.basis] || BASIS_LABEL.none}（置信 ${CONF_LABEL[r.confidence] || '无'}）${dn}${r.carriedFrom ? ` · 上次核实 ${String(r.carriedFrom).slice(0, 10)}` : ''}</div>
   </div>
-  <p class="feat">${r.note}</p>
+  <p class="feat">${fmt(r.note)}</p>
   <div class="tags">${r.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>
   <a class="cta" href="${r.url}" target="_blank" rel="noopener">${r.linkLabel} →</a>
   <div class="foot">
-    <span class="reach ${r.ok === r.total ? 'ok' : 'warn'}">${r.ok}/${r.total} 通 · ${r.avg}ms</span>
+    <span class="reach ${r.total === 0 ? 'dim' : r.ok === r.total ? 'ok' : 'warn'}">${r.total === 0 ? '无可探网址' : `${r.ok}/${r.total} 通 · ${r.avg}ms`}</span>
     <span class="dim">${r.cdn}${r.domestic ? ' · 国内节点' : ''}</span>
     <span class="gate">${r.gate}</span>
   </div>
@@ -307,7 +355,7 @@ const badgeRows = rows
   .map(
     (r) => `<div class="brow">
   <div class="bmeta"><b>${r.name}</b><span class="dim">${
-    r.verdict === 'sync' ? '建议挂：显示已同步' : r.verdict === 'runtime' ? '挂上说明是运行时跟随' : r.verdict === 'lag' ? '挂上会暴露落后，慎用' : r.verdict === 'fixed' ? '挂上说明是快照' : '无同步声明'
+    r.verdict === 'sync' ? '建议挂：显示已同步' : r.verdict === 'runtime' ? '挂上说明是运行时跟随' : r.verdict === 'lag' ? '挂上会暴露落后，慎用' : r.verdict === 'fixed' ? '挂上说明是快照' : r.verdict === 'subset' ? '挂上说明是精选子集' : '无同步声明'
   }</span></div>
   <div class="bsvg"><img src="/badge/${r.slug}.svg" alt="${r.name} 同步状态" loading="lazy" height="20"></div>
   <code class="bcode">![同步状态](${API_ORIGIN}/badge/${r.slug}.svg)</code>
@@ -322,15 +370,20 @@ const detailRows = rows
         : r.basis === 'carried' ? `实测产物<span class="dim">（上一次的实测值，本轮探针被该站 WAF 挡掉）</span>`
           : r.basis === 'self-declared' ? `商店/页面自述<span class="dim">（弱信号）</span>`
             : r.basis === 'runtime' ? '运行时拉取<span class="dim">（无需版本号）</span>'
-              : '—';
+              : r.basis === 'subset' ? '精选子集<span class="dim">（作者有意只挑一部分）</span>'
+                : '—';
     const nTxt = r.declared != null ? String(r.declared) : '—';
-    const lagTxt = r.verdict === 'runtime' ? '跟随' : r.verdict === 'fixed' ? '快照' : r.lag == null ? '—' : r.lag === 0 ? '0 ✅' : r.lag + ' ⚠️';
+    const lagTxt =
+      r.verdict === 'runtime' ? '跟随'
+        : r.verdict === 'fixed' ? '快照'
+          : r.verdict === 'subset' ? '精选'
+            : r.lag == null ? '—' : r.lag === 0 ? '0 ✅' : r.lag + ' ⚠️';
     return `<tr>
   <td><b>${r.name}</b><div class="dim">${r.kind} · ${r.author}</div></td>
   <td>${basisTxt}<div class="dim">置信 ${CONF_LABEL[r.confidence] || '无'}</div></td>
   <td class="num">${nTxt}</td>
   <td class="num">${lagTxt}</td>
-  <td>${r.evidence.slice(0, 3).map((e) => `<div class="ev">${e}</div>`).join('') || '<span class="dim">—</span>'}</td>
+  <td>${r.evidence.slice(0, 3).map((e) => `<div class="ev">${fmt(e)}</div>`).join('') || '<span class="dim">—</span>'}</td>
 </tr>`;
   })
   .join('\n');
@@ -411,6 +464,11 @@ h2{font-size:20px;font-weight:600;margin:44px 0 8px}
    16:10 是量出来的 —— 卡片在 1440 下宽 361px、390 下宽 346px，
    16:10 出图高约 216px，一排卡片高度不至于失控，又够看清页面骨架。 */
 .shot{position:relative;display:block;margin:-19px -20px 15px;background:#efece6;line-height:0}
+/* 没有公开网页可截的项目（目前只有微信里的那个小程序）不放假图，画一块说明牌占住 16:10，
+   卡片高度才和旁边的一致。 */
+.shot.nshot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;aspect-ratio:16/10;line-height:1.5;text-align:center;padding:0 22px;box-sizing:border-box;background:linear-gradient(135deg,#efece6,#e2ded4)}
+.shot.nshot b{font-size:21px;font-weight:600;color:#4a4945;letter-spacing:.06em}
+.shot.nshot span{font-size:12.5px;color:#8a8880}
 .shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top center}
 /* 「另见」区块的条目：左图右文。
    这一块一条占一整行，横向空间比上面的卡片网格宽得多 —— 网格卡片里缩略图只有 ~346px，
@@ -560,7 +618,7 @@ html{scroll-behavior:smooth}
   <div class="stats">
     <div class="stat"><div class="k">已收录的衍生项目</div><div class="v b">${stats.total}</div><div class="n">来自上游 README 的官方清单</div></div>
     <div class="stat"><div class="k">墙内可达</div><div class="v g">${stats.okProbes}/${stats.probes}</div><div class="n">${stats.total} 项 × 3 轮探活全通（含未开梯子时）</div></div>
-    <div class="stat"><div class="k">已核实同步到哪一版</div><div class="v g">${stats.hasCount}/${stats.total}</div><div class="n">其中 ${stats.measured} 项读的是实测产物；另 ${stats.runtime} 项运行时自动跟进、无需版本号</div></div>
+    <div class="stat"><div class="k">已核实同步到哪一版</div><div class="v g">${stats.hasCount}/${stats.total}</div><div class="n">其中 ${stats.measured} 项读的是实测产物；另 ${stats.runtime} 项运行时自动跟进、无需版本号${stats.subset ? `；${stats.subset} 项是精选子集、不参与对比` : ''}</div></div>
     <div class="stat"><div class="k">最接近最新版</div><div class="v g">${stats.minLag === 0 ? '已追平' : '落后 ' + stats.minLag + ' 条'}</div><div class="n">${stats.minLag === 0 && stats.syncedCount > 1 ? stats.minLagName + ' 等 ' + stats.syncedCount + ' 个' : stats.minLagName}（${UP_COUNT - stats.minLag}/${UP_COUNT}）</div></div>
     <div class="stat"><div class="k">落后最多</div><div class="v a">${stats.maxLag} 条</div><div class="n">${stats.maxLagName}</div></div>
     <div class="stat"><div class="k">运行时自动跟进</div><div class="v g">${stats.runtime} 项</div><div class="n">每次打开直接拉上游，不存快照</div></div>
@@ -714,11 +772,11 @@ ${ghRows}
 <h2 id="source">数据是怎么来的，以及它测不到什么</h2>
 <ol>
 <li><b>主证据是「条数」，只用四条能落地的路子。</b>① <b>实测产物</b>：读项目自己发布的文件（小程序数据包、App 的 <code>entries.json</code>、数据集的 <code>stats.json</code>、站点自带的数据文件…），按上游官方口径（<code>book/*.md</code> 里的 <code>###</code> 标题数）数出真实条数；② <b>fork 对比</b>：它若是上游 fork，直接逐文件数它的 <code>book/*.md</code>；③ <b>逐条页清单</b>：很多静态站给每条内容都生成了一个独立页面，数 sitemap 里的逐条页即可；④ <b>运行时</b>：读源码确认它每次打开都直接向上游取最新正文 → 不存在「落后」，从落后名单里剔除。每行用的哪条路子，都写在表里。</li>
-<li><b>为什么不拿「逐字比对正文」当主证据。</b>我们试过用上游条目标题原文去各站做精确匹配，14 项里 13 项 <b>0 命中</b> —— 因为各站普遍会改写标题。真正能比的是站点的<b>数据文件</b>（比如 howtolivebetter.net 把正文完整打在 <code>book-index-*.js</code> 里，对上游标题 <b>684/685 = 99.9% 命中</b>），但每个站的数据文件位置都不一样，得逐站定制，通用性差。所以本页把「条数」作为主证据，逐字比对只在个别站点做交叉验证。</li>
+<li><b>为什么不拿「逐字比对正文」当主证据。</b>我们试过用上游条目标题原文去各站做精确匹配，当时测的十几个项目里绝大多数 <b>0 命中</b> —— 因为各站普遍会改写标题。真正能比的是站点的<b>数据文件</b>（比如 howtolivebetter.net 把正文完整打在 <code>book-index-*.js</code> 里，对上游标题 <b>684/685 = 99.9% 命中</b>），但每个站的数据文件位置都不一样，得逐站定制，通用性差。所以本页把「条数」作为主证据，逐字比对只在个别站点做交叉验证。</li>
 <li><b>「落后多少条」用上游官方口径复算过。</b>上游条目数由 <code>git log -p -- book/</code> 逐次累积统计得出（本机复算 <b>${UP_COUNT} 条</b>，共 ${UP.totalCommits} 次提交），再与各项目的实测/自述条数相减。两个输入都能独立复核。</li>
 <li><b>「落后 N 天」有粒度盲区。</b>${UP_COUNT} 条是某天某一刻达到的，而当天很多提交只改文档、不改条数。所以我们优先用站点<b>自己声明的构建 / 修订时间</b>（构建产物时间、更新记录页、App 版本发布日期），拿不到才退回 sitemap 的 <code>lastmod</code>，再拿不到才用「该条数首次出现在上游的时间」。准确说法是：<b>「若内容停在达到 N 条的那次提交，则大约落后 N 天」</b>。要更准只能逐站 diff 正文。</li>
 <li><b>「运行时自动跟进」是读了源码得出的，不是我们替它保证的。</b>例如 daily-life-tip 的 <code>RemoteBook.swift</code> 里写着「内置的那份数据是编译时快照，永远能出内容。这里只负责『书更新了，跟上去』」；shiye-tab 的 <code>src/sources.js</code> 每次打开都拉 <code>raw.githubusercontent.com/eternity4719/…</code> 并按 <code>### </code> 解析。这类项目<b>不该被算作「落后」</b>。</li>
-<li><b>「自述」和「实测」在表里是分开的。</b>实测 = 读它自己发布的文件数出来的真数；自述 = 只有它自己写的数字可参考。目前 ${stats.total} 项里有 <b>${stats.measured} 项</b>拿到了实测依据；剩下 ${stats.selfDeclaredOnly} 项是 iOS App，只能读商店页文案 —— <b>App 的条目数不下载安装包就测不了，这是诚实的边界</b>，我们不会拿自述当真数。</li>
+<li><b>「自述」和「实测」在表里是分开的。</b>实测 = 读它自己发布的文件数出来的真数；自述 = 只有它自己写的数字可参考。目前 ${stats.total} 项里有 <b>${stats.measured} 项</b>拿到了实测依据。拿不到实测的几种情况分开说：iOS App 只能读商店页文案 —— <b>App 的条目数不下载安装包就测不了，这是诚实的边界</b>；有的微信小程序只在微信里发布、仓库里只有一张介绍页，同样无从实测；<b>精选子集</b>（作者有意只挑一部分，比如从全书里精选 78 条）则<b>不能拿去和上游相减</b> —— 那会把设计选择误报成同步缺口，所以单列一个状态、不参与落后排名。我们不会拿自述当真数。</li>
 <li>「门槛」一列<b>照抄上游 <code>衍生项目.md</code> 的原文口径</b>，标「未标注」= 原文也没写，<b>非本站核验</b>。可达性、延迟、CDN、条目数为本站实测。</li>
 <li>可达性是<b>单机单时点</b>结论。Cloudflare 站在国内「时通时不通」，探活全通只说明<b>此刻</b>通畅。</li>
 <li>本页<b>不转载正文、不开评论区</b>。正文版权归上游及各衍生作者，有出入时以 <a href="https://github.com/eternity4719/HowToLiveBetter" target="_blank" rel="noopener">上游中文原文</a> 为准（CC BY 4.0）。</li>
@@ -927,6 +985,7 @@ const dataset = {
     selfDeclaredOnly: stats.selfDeclaredOnly,
     withOwnVersion: stats.withOwnVersion,
     runtime: stats.runtime,
+    subset: stats.subset,
     sync: stats.sync,
     lagging: stats.lag,
     unknown: stats.unknown,
@@ -954,6 +1013,8 @@ const dataset = {
     lagEntries: r.lagEntries,
     lagDays: r.lagDays,
     runtimeFetch: r.runtimeFetch,
+    subset: r.subset,
+    subsetNote: r.subsetNote,
     ownVersion: r.ownVersion,
     ownVersionShort: r.ownVersionShort,
     ownVersionDate: r.ownVersionDate,
@@ -982,8 +1043,15 @@ for (const r of rows) {
   const s =
     r.verdict === 'runtime' ? '运行时跟随'
       : r.verdict === 'fixed' ? '固定快照'
-        : r.declared == null ? '无版本信号'
-          : r.lag === 0 ? '追平' : '落后 ' + r.lag;
-  const basisMark = r.basis === 'measured' ? '实测' : r.basis === 'self-declared' ? '自述' : r.basis === 'runtime' ? '源码' : '—';
+        : r.verdict === 'subset' ? '精选子集'
+          : r.declared == null ? '无版本信号'
+            : r.lag === 0 ? '追平' : '落后 ' + r.lag;
+  const basisMark =
+    r.basis === 'measured' ? '实测'
+      : r.basis === 'carried' ? '沿用'
+        : r.basis === 'self-declared' ? '自述'
+          : r.basis === 'runtime' ? '源码'
+            : r.basis === 'subset' ? '精选'
+              : '—';
   console.log('  ' + String(s).padStart(8) + ' [' + basisMark + '/' + String(r.confidence).padEnd(6) + ']  ' + r.name.padEnd(16, '　'));
 }

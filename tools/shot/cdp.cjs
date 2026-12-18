@@ -106,11 +106,11 @@ class Session {
     return r.result.value;
   }
 
-  async goto(url, waitMs = 1200) {
+  async goto(url, waitMs = 1200, loadTimeoutMs = 30000) {
     await this.send('Page.enable');
     const done = new Promise((res) => this.on('Page.loadEventFired', res));
     await this.send('Page.navigate', { url });
-    await Promise.race([done, sleep(30000)]);
+    await Promise.race([done, sleep(loadTimeoutMs)]);
     await sleep(waitMs);
   }
 

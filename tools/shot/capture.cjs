@@ -1,5 +1,5 @@
 /**
- * 18 个衍生项目逐个真机截图（CDP）。
+ * 全部衍生项目逐个真机截图（CDP）。
  *
  * ⚠️ 上一版踩的坑：对整页做原尺寸截图。打勾清单那类页面有 699 个条目，
  *    页面高度几万像素，1280×20000 的 PNG 编码几乎不收敛（挂 9 分钟没出图）。
@@ -18,9 +18,11 @@ const { launch } = require('./cdp.cjs');
 const RAW = path.join(__dirname, 'raw');
 fs.mkdirSync(RAW, { recursive: true });
 
-const P = require(path.join(__dirname, '..', '..', 'data', 'projects.json'));
+// 清单默认读 data/projects.json（构建产物）。用 SHOT_LIST 可以临时换成别的清单，
+// 用途：projects.json 还没重建、但已经要给新收录的项目补图（2026-12-18 补 8 项时用过）。
+const LIST_FILE = process.env.SHOT_LIST || path.join(__dirname, '..', '..', 'data', 'projects.json');
+const P = JSON.parse(fs.readFileSync(LIST_FILE, 'utf8'));
 const LIST = Array.isArray(P) ? P : P.projects || P.rows || [];
-
 const W = 1280;
 const H = 900;
 const MAX_SEG = 7;
@@ -39,7 +41,9 @@ const only = process.argv.slice(2);
     const t0 = Date.now();
     try {
       await s.send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 1, mobile: false });
-      await s.goto(p.url, 2200);
+      // 慢站点（GitHub 仓库页在这条链路上实测能超过 30 秒）可以按项目单独放宽：
+      // 清单里给这一项写 loadTimeoutMs / waitMs 即可，否则默认 30 s + 2.2 s。
+      await s.goto(p.url, p.waitMs || 2200, p.loadTimeoutMs || 30000);
 
       await s.evaluate(
         `(async () => {
@@ -99,7 +103,17 @@ const only = process.argv.slice(2);
     meta.push(row);
   }
 
-  fs.writeFileSync(path.join(RAW, '_meta.json'), JSON.stringify(meta, null, 2));
+  // 只跑部分 slug / 换过清单时，把这次的行并回原 _meta.json，别把别人的记录冲掉。
+  const META = path.join(RAW, '_meta.json');
+  let out = meta;
+  if (only.length || process.env.SHOT_LIST) {
+    let prev = [];
+    try { prev = JSON.parse(fs.readFileSync(META, 'utf8')); } catch {}
+    const bySlug = new Map(prev.map((m) => [m.slug, m]));
+    for (const m of meta) bySlug.set(m.slug, m);
+    out = [...bySlug.values()];
+  }
+  fs.writeFileSync(META, JSON.stringify(out, null, 2));
   const ok = meta.filter((m) => !m.error);
   console.log(`\n--- 成功 ${ok.length} / 失败 ${meta.filter((m) => m.error).length} ---`);
   await s.close();

@@ -1,20 +1,20 @@
 {
- "generatedAt": "2026-10-14T15:20:20.410Z",
+ "generatedAt": "2026-12-18T15:18:53.375Z",
  "upstream": {
-  "stars": 62780,
-  "forks": 5291,
+  "stars": 79593,
+  "forks": 7061,
   "license": "CC-BY-4.0",
   "created": "2026-09-07T01:53:36Z",
-  "pushed": "2026-10-14T09:17:23Z",
-  "size": 19545,
+  "pushed": "2026-12-09T02:16:22Z",
+  "size": 23613,
   "homepage": "https://eternity4719.github.io/HowToLiveBetter/",
-  "latestSha": "4540c90a23bb311ff146d2d653cafc23c1b0b01e",
-  "latestCommitAt": "2026-10-14T09:16:24Z",
-  "latestCommitMsg": "第 1 节第 48 条成本栏补上难在哪：泡多了舍不得倒，有些人家习惯自己做酸汤子",
-  "derivativesMdChars": 3567,
-  "derivativesMdLinks": 37,
+  "latestSha": "2e42ee1ff7cc41a76794dea07e78f6efb6226cc4",
+  "latestCommitAt": "2026-12-09T02:16:02Z",
+  "latestCommitMsg": "核实记录：Zmora 2019 摘录里的 mecahnical 标 [sic]，是原摘要拼写（PR #185 当错字改了，没合）",
+  "derivativesMdChars": 5327,
+  "derivativesMdLinks": 56,
   "fingerprint": {
-   "条目数": "699",
+   "条目数": "785",
    "证据分级": null,
    "原始文献": null,
    "章节数": 3
@@ -33,32 +33,32 @@
     {
      "ok": true,
      "status": 200,
-     "ms": 6996,
-     "ip": "104.21.63.254",
+     "ms": 3974,
+     "ip": "172.67.173.180",
      "cdn": "Cloudflare",
-     "bytes": 403540
+     "bytes": 424212
     },
     {
      "ok": true,
      "status": 200,
-     "ms": 3499,
-     "ip": "104.21.63.254",
+     "ms": 3100,
+     "ip": "172.67.173.180",
      "cdn": "Cloudflare",
-     "bytes": 403540
+     "bytes": 424331
     },
     {
      "ok": true,
      "status": 200,
-     "ms": 5896,
-     "ip": "104.21.63.254",
+     "ms": 2669,
+     "ip": "172.67.173.180",
      "cdn": "Cloudflare",
-     "bytes": 403540
+     "bytes": 424319
     }
    ],
    "signals": [
-    "条目数出现: 690 条",
-    "页面日期: 2026-10-01 / 2026-10-14",
-    "title: 高性价比人生指南",
+    "条目数出现: 785 条",
+    "页面日期: 2026-10-01 / 2026-12-02",
+    "title: 高性价比人生指南｜免费在线阅读全书",
     "含「证据」字段"
    ]
   },
@@ -73,26 +73,26 @@
     {
      "ok": true,
      "status": 200,
-     "ms": 3084,
+     "ms": 2320,
      "ip": "104.21.23.31",
      "cdn": "Cloudflare",
-     "bytes": 31898
+     "bytes": 34883
     },
     {
      "ok": true,
      "status": 200,
-     "ms": 1627,
+     "ms": 480,
      "ip": "104.21.23.31",
      "cdn": "Cloudflare",
-     "bytes": 31898
+     "bytes": 34883
     },
     {
      "ok": true,
      "status": 200,
-     "ms": 1560,
+     "ms": 537,
      "ip": "104.21.23.31",
      "cdn": "Cloudflare",
-     "bytes": 31898
+     "bytes": 34883
     }
    ],
    "gh": null,
@@ -111,31 +111,31 @@
     {
      "ok": true,
      "status": 200,
-     "ms": 3041,
+     "ms": 2853,
      "ip": "172.67.174.27",
      "cdn": "Cloudflare",
-     "bytes": 102932
+     "bytes": 111183
     },
     {
      "ok": true,
      "status": 200,
-     "ms": 2192,
+     "ms": 1000,
      "ip": "172.67.174.27",
      "cdn": "Cloudflare",
-     "bytes": 102932
+     "bytes": 111183
     },
     {
      "ok": true,
      "status": 200,
-     "ms": 1675,
+     "ms": 1048,
      "ip": "172.67.174.27",
      "cdn": "Cloudflare",
-     "bytes": 102932
+     "bytes": 111183
     }
    ],
    "gh": null,
    "signals": [
-    "title: 高性价比人生指南 · 676 张人生卡片",
+    "title: 高性价比人生指南 · 785 张人生卡片",
     "含「证据」字段",
     "★ 含上游证据分级计数 A450/B190/C47"
    ]
@@ -151,32 +151,32 @@
     {
      "ok": true,
      "status": 200,
-     "ms": 2348,
+     "ms": 1037,
      "ip": "172.67.168.29",
      "cdn": "Cloudflare",
-     "bytes": 38625
+     "bytes": 47360
     },
     {
      "ok": true,
      "status": 200,
-     "ms": 782,
+     "ms": 531,
      "ip": "172.67.168.29",
      "cdn": "Cloudflare",
-     "bytes": 38625
+     "bytes": 47360
     },
     {
      "ok": true,
      "status": 200,
-     "ms": 1134,
+     "ms": 512,
      "ip": "172.67.168.29",
      "cdn": "Cloudflare",
-     "bytes": 38625
+     "bytes": 47360
     }
    ],
    "gh": null,
    "signals": [
-    "条目数出现: 654 条 / 1566 条 / 121 条 / 258 条 / 267 条 / 211 条",
-    "页面日期: 2026-10-03",
+    "条目数出现: 785 条 / 2660 条",
+    "页面日期: 2026-12-09",
     "title: 高性价比人生指南（HowToLiveBetter）— 阶段版：按人生阶段重排",
     "含「证据」字段"
    ]
@@ -193,42 +193,42 @@
     {
      "ok": true,
      "status": 200,
-     "ms": 2123,
-     "ip": "43.174.247.106",
+     "ms": 305,
+     "ip": "124.72.129.118",
      "cdn": "edgeone makers",
-     "bytes": 17550
+     "bytes": 17871
     },
     {
      "ok": true,
      "status": 200,
-     "ms": 438,
-     "ip": "43.174.247.106",
+     "ms": 123,
+     "ip": "124.72.129.118",
      "cdn": "edgeone makers",
-     "bytes": 17550
+     "bytes": 17871
     },
     {
      "ok": true,
      "status": 200,
-     "ms": 1035,
-     "ip": "43.174.247.106",
+     "ms": 102,
+     "ip": "124.72.129.118",
      "cdn": "edgeone makers",
-     "bytes": 17550
+     "bytes": 17871
     }
    ],
    "gh": {
-    "stars": 1,
+    "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-10-14T09:24:31Z",
+    "pushed_at": "2026-12-18T01:39:42Z",
     "created_at": "2026-10-08T16:57:46Z",
     "archived": false,
     "license": "MIT",
-    "desc": "《高性价比人生指南》的 MCP 服务：让 AI 助手先查《高性价比人生指南》的近 700 条循证建议再回答，并注明出自第几节第几条。附国内可访问的静态站工具与自动同步上游。代码 MIT，正文 CC BY 4.0 原样转载（未作改动）。",
-    "lastCommitAt": "2026-10-14T09:24:30Z",
-    "lastCommitMsg": "chore(deploy): 触发 Makers 重新构建（产物已更新，上游 4540c90a23）"
+    "desc": "《高性价比人生指南》的 MCP 服务：让 AI 助手先查这本书的近 700 条循证建议再回答，并注明出自第几节第几条。附国内可访问的静态站工具与自动同步上游。代码 MIT，正文 CC BY 4.0 原样转载（未作改动）。",
+    "lastCommitAt": "2026-12-18T01:39:41Z",
+    "lastCommitMsg": "chore(deploy): 触发 Makers 重新构建（产物已更新，上游 2e42ee1ff7）"
    },
    "signals": [
-    "条目数出现: 699 条 / 117 条",
-    "title: 高性价比人生指南 · 按性价比排序的 699 条建议",
+    "条目数出现: 785 条 / 123 条",
+    "title: 高性价比人生指南 · 按性价比排序的 785 条建议",
     "含「证据」字段"
    ]
   },
@@ -243,26 +243,26 @@
     {
      "ok": true,
      "status": 200,
-     "ms": 2926,
+     "ms": 1435,
      "ip": "172.67.133.160",
      "cdn": "Cloudflare",
-     "bytes": 12028
+     "bytes": 12053
     },
     {
      "ok": true,
      "status": 200,
-     "ms": 404,
+     "ms": 436,
      "ip": "172.67.133.160",
      "cdn": "Cloudflare",
-     "bytes": 12028
+     "bytes": 12053
     },
     {
      "ok": true,
      "status": 200,
-     "ms": 427,
+     "ms": 1153,
      "ip": "172.67.133.160",
      "cdn": "Cloudflare",
-     "bytes": 12028
+     "bytes": 12053
     }
    ],
    "gh": null,
@@ -283,7 +283,7 @@
     {
      "ok": true,
      "status": 200,
-     "ms": 5383,
+     "ms": 3135,
      "ip": "104.21.21.29",
      "cdn": "Cloudflare",
      "bytes": 21098
@@ -291,7 +291,7 @@
     {
      "ok": true,
      "status": 200,
-     "ms": 2390,
+     "ms": 1380,
      "ip": "104.21.21.29",
      "cdn": "Cloudflare",
      "bytes": 21098
@@ -299,7 +299,7 @@
     {
      "ok": true,
      "status": 200,
-     "ms": 1744,
+     "ms": 553,
      "ip": "104.21.21.29",
      "cdn": "Cloudflare",
      "bytes": 21098
@@ -320,34 +320,32 @@
    "probes": [
     {
      "ok": true,
-     "status": 200,
-     "ms": 5659,
-     "ip": "49.233.240.214",
-     "cdn": "CloudStudio Gateway",
-     "bytes": 9724
+     "status": 403,
+     "ms": 274,
+     "ip": "120.53.70.50",
+     "cdn": "",
+     "bytes": 3174
     },
     {
      "ok": true,
-     "status": 200,
-     "ms": 940,
-     "ip": "49.233.240.214",
-     "cdn": "CloudStudio Gateway",
-     "bytes": 9724
+     "status": 403,
+     "ms": 77,
+     "ip": "120.53.70.50",
+     "cdn": "",
+     "bytes": 3174
     },
     {
      "ok": true,
-     "status": 200,
-     "ms": 1175,
-     "ip": "49.233.240.214",
-     "cdn": "CloudStudio Gateway",
-     "bytes": 9724
+     "status": 403,
+     "ms": 77,
+     "ip": "120.53.70.50",
+     "cdn": "",
+     "bytes": 3174
     }
    ],
    "gh": null,
    "signals": [
-    "条目数出现: 699 条",
-    "title: 高性价比人生 · HowToLiveBetter — 699 条循证建议的地图",
-    "含「证据」字段"
+    "title: 链接不完整"
    ]
   },
   {
@@ -361,26 +359,26 @@
     {
      "ok": true,
      "status": 200,
-     "ms": 3194,
+     "ms": 321,
      "ip": "206.187.210.63",
      "cdn": "nginx",
-     "bytes": 1986
+     "bytes": 2066
     },
     {
      "ok": true,
      "status": 200,
-     "ms": 447,
+     "ms": 105,
      "ip": "206.187.210.63",
      "cdn": "nginx",
-     "bytes": 1986
+     "bytes": 2066
     },
     {
      "ok": true,
      "status": 200,
-     "ms": 1942,
+     "ms": 104,
      "ip": "206.187.210.63",
      "cdn": "nginx",
-     "bytes": 1986
+     "bytes": 2066
     }
    ],
    "gh": null,
@@ -399,26 +397,26 @@
     {
      "ok": true,
      "status": 200,
-     "ms": 2214,
-     "ip": "8.45.176.136",
+     "ms": 314,
+     "ip": "27.152.185.7",
      "cdn": "Tengine",
-     "bytes": 23181
+     "bytes": 23440
     },
     {
      "ok": true,
      "status": 200,
-     "ms": 762,
-     "ip": "8.45.176.136",
+     "ms": 43,
+     "ip": "27.152.185.7",
      "cdn": "Tengine",
-     "bytes": 23181
+     "bytes": 23440
     },
     {
      "ok": true,
      "status": 200,
-     "ms": 447,
-     "ip": "8.45.176.136",
+     "ms": 40,
+     "ip": "27.152.185.7",
      "cdn": "Tengine",
-     "bytes": 23181
+     "bytes": 23440
     }
    ],
    "gh": null,
@@ -434,45 +432,36 @@
    "note": "全书的英文对照阅读站：34 节条目英文阅读与检索，保留成本标签、收益量级与原始文献出处；仓库里另带一个给 Claude Code / Codex 用的 AI 决策助手 Skill；不用注册、没有广告（非官方翻译）",
    "probes": [
     {
-     "ok": true,
-     "status": 200,
-     "ms": 2507,
-     "ip": "185.199.110.153",
-     "cdn": "GitHub.com",
-     "bytes": 79346
+     "ok": false,
+     "ms": 31280,
+     "err": "ECONNRESET",
+     "bytes": 0
     },
     {
-     "ok": true,
-     "status": 200,
-     "ms": 1967,
-     "ip": "185.199.110.153",
-     "cdn": "GitHub.com",
-     "bytes": 79346
+     "ok": false,
+     "ms": 47411,
+     "err": "timeout",
+     "bytes": 0
     },
     {
-     "ok": true,
-     "status": 200,
-     "ms": 1339,
-     "ip": "185.199.110.153",
-     "cdn": "GitHub.com",
-     "bytes": 79346
+     "ok": false,
+     "ms": 70888,
+     "err": "timeout",
+     "bytes": 0
     }
    ],
    "gh": {
-    "stars": 8,
-    "forks": 3,
-    "pushed_at": "2026-10-13T03:24:14Z",
+    "stars": 16,
+    "forks": 5,
+    "pushed_at": "2026-11-03T09:24:57Z",
     "created_at": "2026-09-29T16:16:59Z",
     "archived": false,
     "license": "CC-BY-4.0",
-    "desc": "📖 The Evidence-Based Life: 649 science-backed, empirical rules on health, finance, personal safety, legal rights, and life decisions. Sourced exclusively from ",
-    "lastCommitAt": "2026-10-13T03:23:34Z",
-    "lastCommitMsg": "Merge PR #9: chore(docs): synchronize repository statistics, badges, and cross-references "
+    "desc": "Stop guessing with your life. 765 peer-reviewed rules for health, money, legal boundaries, and emergency survival with zero fluff.",
+    "lastCommitAt": "2026-11-03T09:24:53Z",
+    "lastCommitMsg": "docs(readme): document zero-dependency CLI tool and HTML integrity check"
    },
-   "signals": [
-    "title: The Evidence-Based Life · Reclaim lifespan, wealth, and freedom with minimal cost and effort",
-    "含「证据」字段"
-   ]
+   "signals": []
   },
   {
    "id": "HuiTurn/HowToLiveBetter",
@@ -485,43 +474,42 @@
     {
      "ok": true,
      "status": 200,
-     "ms": 6257,
-     "ip": "172.182.252.133",
+     "ms": 16554,
+     "ip": "20.6.7.17",
      "cdn": "github.com",
-     "bytes": 327957
+     "bytes": 299663
     },
     {
      "ok": true,
      "status": 200,
-     "ms": 4409,
-     "ip": "172.182.252.133",
+     "ms": 31785,
+     "ip": "20.6.7.17",
      "cdn": "github.com",
-     "bytes": 327957
+     "bytes": 299663
     },
     {
      "ok": true,
      "status": 200,
-     "ms": 4385,
-     "ip": "172.182.252.133",
+     "ms": 35534,
+     "ip": "20.6.7.17",
      "cdn": "github.com",
-     "bytes": 327957
+     "bytes": 299663
     }
    ],
    "gh": {
-    "stars": 124,
-    "forks": 9,
-    "pushed_at": "2026-10-14T12:08:22Z",
+    "stars": 394,
+    "forks": 23,
+    "pushed_at": "2026-12-09T13:07:46Z",
     "created_at": "2026-09-29T10:23:45Z",
     "archived": false,
     "license": "CC-BY-4.0",
-    "desc": "人生指南库 · 高性价比人生指南小程序版；收录《高性价比人生指南》699 条循证建议，支持全文搜索、收藏、离线阅读、每日一读",
-    "lastCommitAt": "2026-10-14T12:08:21Z",
-    "lastCommitMsg": "docs: README 条数同步为 34 章 699 条"
+    "desc": "人生指南库 · 高性价比人生指南小程序版；收录《高性价比人生指南》776 条循证建议，《人情世故指南》640条 ，《高性价比留学指南》《人间防骗指南》《人生进阶指南》《高性价比职场指南》支持全文搜索、收藏、离线阅读、每日一读",
+    "lastCommitAt": "2026-12-09T13:06:05Z",
+    "lastCommitMsg": "docs: 预览截图套上极简手机边框并去除灵动岛黑块"
    },
    "signals": [
-    "条目数出现: 699 条",
+    "条目数出现: 776 条 / 640条 / 767 条 / 640 条",
     "页面日期: 2026-09-29",
-    "title: GitHub - HuiTurn/HowToLiveBetter: 人生指南库 · 高性价比人生指南小程序版；收录《高性价比人生指南》699 条循证建议，支持全文搜索、收藏、离线阅读、每日一读 · GitHub",
     "含「证据」字段"
    ]
   },
@@ -536,33 +524,33 @@
     {
      "ok": true,
      "status": 200,
-     "ms": 39113,
-     "ip": "151.101.195.6",
-     "cdn": "daiquiri/5",
-     "bytes": 409600
+     "ms": 1480,
+     "ip": "59.56.23.130",
+     "cdn": "nginx",
+     "bytes": 423846
     },
     {
      "ok": true,
      "status": 200,
-     "ms": 6505,
-     "ip": "23.199.0.27",
-     "cdn": "daiquiri/5",
-     "bytes": 425086
+     "ms": 296,
+     "ip": "59.56.23.130",
+     "cdn": "nginx",
+     "bytes": 423848
     },
     {
      "ok": true,
      "status": 200,
-     "ms": 33926,
-     "ip": "23.199.0.27",
-     "cdn": "daiquiri/5",
-     "bytes": 409600
+     "ms": 280,
+     "ip": "59.56.23.130",
+     "cdn": "nginx",
+     "bytes": 423840
     }
    ],
    "gh": null,
    "signals": [
-    "条目数出现: 670条 / 670 条",
-    "页面日期: 2026-10-07 / 2026-10-08 / 2026-10-09",
-    "title: ‎高性价比人生指南行动版 App - App Store"
+    "页面日期: 2026-10-07 / 2026-10-08 / 2026-10-09 …共4个，最新 2026-10-16",
+    "title: ‎高性价比人生指南行动版 App - App Store",
+    "含「证据」字段"
    ]
   },
   {
@@ -576,41 +564,41 @@
     {
      "ok": true,
      "status": 200,
-     "ms": 6678,
-     "ip": "172.182.252.133",
+     "ms": 4144,
+     "ip": "20.6.7.17",
      "cdn": "github.com",
-     "bytes": 298079
+     "bytes": 256410
     },
     {
      "ok": true,
      "status": 200,
-     "ms": 3643,
-     "ip": "172.182.252.133",
+     "ms": 7559,
+     "ip": "20.6.7.17",
      "cdn": "github.com",
-     "bytes": 298079
+     "bytes": 256410
     },
     {
      "ok": true,
      "status": 200,
-     "ms": 4258,
-     "ip": "172.182.252.133",
+     "ms": 10393,
+     "ip": "20.6.7.17",
      "cdn": "github.com",
-     "bytes": 298079
+     "bytes": 256410
     }
    ],
    "gh": {
-    "stars": 85,
-    "forks": 9,
-    "pushed_at": "2026-10-09T11:15:28Z",
+    "stars": 112,
+    "forks": 13,
+    "pushed_at": "2026-10-20T13:56:52Z",
     "created_at": "2026-09-26T07:20:14Z",
     "archived": false,
     "license": null,
     "desc": "高性价比人生助手:基于《高性价比人生指南》建议的 Android 原生 App——个性化推荐、今日任务打卡、番茄钟专注计时、Health Connect 步数、AI 问答(自带 Key)",
-    "lastCommitAt": "2026-10-09T11:15:21Z",
-    "lastCommitMsg": "fix: 长文入口改 preview-safe——条目库四个截图测试补 onOpenArticle 参数,UI 层 repo 取用改安全转换(截图渲染环境 Application "
+    "lastCommitAt": "2026-10-20T13:56:30Z",
+    "lastCommitMsg": "chore: versionCode 6(正式版 0.1.4)"
    },
    "signals": [
-    "条目数出现: 614 条",
+    "条目数出现: 765 条",
     "页面日期: 2026-09-26",
     "含「证据」字段"
    ]
@@ -626,38 +614,38 @@
     {
      "ok": true,
      "status": 200,
-     "ms": 4750,
-     "ip": "172.182.252.133",
+     "ms": 11253,
+     "ip": "20.6.7.17",
      "cdn": "github.com",
-     "bytes": 291606
+     "bytes": 249980
     },
     {
      "ok": true,
      "status": 200,
-     "ms": 5052,
-     "ip": "172.182.252.133",
+     "ms": 9529,
+     "ip": "20.6.7.17",
      "cdn": "github.com",
-     "bytes": 291606
+     "bytes": 249980
     },
     {
      "ok": true,
      "status": 200,
-     "ms": 5438,
-     "ip": "172.182.252.133",
+     "ms": 4194,
+     "ip": "20.6.7.17",
      "cdn": "github.com",
-     "bytes": 291606
+     "bytes": 249980
     }
    ],
    "gh": {
-    "stars": 3,
+    "stars": 4,
     "forks": 0,
-    "pushed_at": "2026-10-10T08:46:13Z",
+    "pushed_at": "2026-12-09T11:19:32Z",
     "created_at": "2026-10-09T05:35:09Z",
     "archived": false,
     "license": "MIT",
     "desc": "macOS 桌面小组件：每天一条《高性价比人生指南》的建议",
-    "lastCommitAt": "2026-10-10T08:45:30Z",
-    "lastCommitMsg": "手机版预览：能编译、能渲染四个页面"
+    "lastCommitAt": "2026-12-09T11:19:29Z",
+    "lastCommitMsg": "daily-life-tip: 绕过 GitHub API 限额更新书稿"
    },
    "signals": [
     "页面日期: 2026-10-09",
@@ -676,40 +664,41 @@
     {
      "ok": true,
      "status": 200,
-     "ms": 24956,
-     "ip": "172.182.252.133",
+     "ms": 21306,
+     "ip": "20.6.7.17",
      "cdn": "github.com",
-     "bytes": 321083
+     "bytes": 293360
     },
     {
      "ok": true,
      "status": 200,
-     "ms": 26937,
-     "ip": "172.182.252.133",
+     "ms": 14506,
+     "ip": "20.6.7.17",
      "cdn": "github.com",
-     "bytes": 321083
+     "bytes": 293360
     },
     {
      "ok": true,
      "status": 200,
-     "ms": 18912,
-     "ip": "172.182.252.133",
+     "ms": 20829,
+     "ip": "20.6.7.17",
      "cdn": "github.com",
-     "bytes": 321087
+     "bytes": 293360
     }
    ],
    "gh": {
-    "stars": 4,
-    "forks": 0,
-    "pushed_at": "2026-10-09T03:20:31Z",
+    "stars": 6,
+    "forks": 2,
+    "pushed_at": "2026-11-09T02:45:19Z",
     "created_at": "2026-10-08T06:35:03Z",
     "archived": false,
     "license": "MIT",
     "desc": "拾页 · Shiye Tab：本地优先的 Chrome 新标签页，聚合生活灵感、GitHub 周榜、App Store 榜单与 RSS / JSON 订阅。",
-    "lastCommitAt": "2026-10-09T03:20:29Z",
-    "lastCommitMsg": "docs: 记录 0.1.1 商店提审回执"
+    "lastCommitAt": "2026-11-09T02:45:19Z",
+    "lastCommitMsg": "fix: 合并书签卡片评审修复 (#3)"
    },
    "signals": [
+    "条目数出现: 317 条 / 200 条",
     "页面日期: 2026-10-08",
     "title: GitHub - sinyu1012/shiye-tab: 拾页 · Shiye Tab：本地优先的 Chrome 新标签页，聚合生活灵感、GitHub 周榜、App Store 榜单与 RSS / JSON 订阅。 · GitHub",
     "含「证据」字段"
@@ -726,38 +715,36 @@
     {
      "ok": true,
      "status": 200,
-     "ms": 23869,
-     "ip": "172.182.252.133",
+     "ms": 19424,
+     "ip": "20.6.7.17",
      "cdn": "github.com",
-     "bytes": 296309
+     "bytes": 255211
     },
     {
      "ok": true,
      "status": 200,
-     "ms": 18947,
-     "ip": "172.182.252.133",
+     "ms": 13124,
+     "ip": "20.6.7.17",
      "cdn": "github.com",
-     "bytes": 296309
+     "bytes": 255211
     },
     {
-     "ok": true,
-     "status": 200,
-     "ms": 19722,
-     "ip": "172.182.252.133",
-     "cdn": "github.com",
-     "bytes": 296309
+     "ok": false,
+     "ms": 11624,
+     "err": "ECONNRESET",
+     "bytes": 0
     }
    ],
    "gh": {
-    "stars": 2,
+    "stars": 5,
     "forks": 0,
-    "pushed_at": "2026-10-14T01:12:29Z",
+    "pushed_at": "2026-12-18T01:28:41Z",
     "created_at": "2026-10-08T10:10:19Z",
     "archived": false,
     "license": "NOASSERTION",
     "desc": "《高性价比人生指南》全量结构化数据集：JSON / CSV / SQLite，每日自动同步上游，作为所有衍生工具的统一数据源",
-    "lastCommitAt": "2026-10-14T01:12:27Z",
-    "lastCommitMsg": "chore: 同步上游 cf90fd0"
+    "lastCommitAt": "2026-12-18T01:28:40Z",
+    "lastCommitMsg": "chore: 同步上游 2e42ee1"
    },
    "signals": [
     "条目数出现: 672 条",
@@ -775,28 +762,26 @@
    "note": "基于 2026-10-03 PDF 快照，34 章 654 条，固定快照不自动同步（CC BY 4.0）",
    "probes": [
     {
-     "ok": true,
-     "status": 200,
-     "ms": 26694,
-     "ip": "172.182.252.133",
-     "cdn": "github.com",
-     "bytes": 425979
+     "ok": false,
+     "ms": 18289,
+     "err": "timeout",
+     "bytes": 0
     },
     {
      "ok": true,
      "status": 200,
-     "ms": 28683,
-     "ip": "172.182.252.133",
+     "ms": 14758,
+     "ip": "20.6.7.17",
      "cdn": "github.com",
-     "bytes": 425979
+     "bytes": 412618
     },
     {
      "ok": true,
      "status": 200,
-     "ms": 29128,
-     "ip": "172.182.252.133",
+     "ms": 17542,
+     "ip": "20.6.7.17",
      "cdn": "github.com",
-     "bytes": 425979
+     "bytes": 412643
     }
    ],
    "gh": {
@@ -810,9 +795,344 @@
     "lastCommitAt": "2026-10-10T07:28:46Z",
     "lastCommitMsg": "衍生项目加人生阶段指南 how2livebetter.net（#68，广告已下掉）"
    },
+   "signals": []
+  },
+  {
+   "id": "cdyforever.github.io/how-to-live-better",
+   "name": "单文件阅读页",
+   "author": "cdyforever",
+   "kind": "网站",
+   "url": "https://cdyforever.github.io/how-to-live-better/",
+   "ghRepo": "cdyforever/how-to-live-better",
+   "note": "把全书渲染成零外部资源的单个 HTML 文件，双击即开、断网可读；支持关键词搜索、只看 A 级证据、只看说人话，带目录联动、明暗主题和手机适配，每天北京时间 06:00 自动拉上游重新生成；不用注册、没有广告",
+   "probes": [
+    {
+     "ok": true,
+     "status": 200,
+     "ms": 63792,
+     "ip": "185.199.110.153",
+     "cdn": "GitHub.com",
+     "bytes": 409600
+    },
+    {
+     "ok": false,
+     "ms": 25546,
+     "err": "timeout",
+     "bytes": 0
+    },
+    {
+     "ok": false,
+     "ms": 44340,
+     "err": "timeout",
+     "bytes": 0
+    }
+   ],
+   "gh": {
+    "stars": 15580,
+    "forks": 1156,
+    "pushed_at": "2026-12-09T06:15:31Z",
+    "created_at": "2026-09-18T14:35:08Z",
+    "archived": false,
+    "license": null,
+    "desc": "《高性价比人生指南》全书 528 条的在线单页阅读版：手机可读、可搜索、零依赖、支持离线",
+    "lastCommitAt": "2026-12-09T06:15:29Z",
+    "lastCommitMsg": "chore: 按上游 2e42ee1 重新生成 index.html"
+   },
    "signals": [
-    "条目数出现: 676 条 / 439 条 / 114 条 / 182 条 / 303 条 / 259 条",
-    "页面日期: 2026-10-10",
+    "条目数出现: 785 条 / 102 条",
+    "页面日期: 2014-05-15 / 2026-07-28 / 2026-09-15",
+    "title: 高性价比人生指南 · 全书 35 节",
+    "含「证据」字段"
+   ]
+  },
+  {
+   "id": "livebetter2026.cn",
+   "name": "人生第二幕装备库",
+   "author": "公众号「人生第二幕2026」",
+   "kind": "网站",
+   "url": "https://livebetter2026.cn/",
+   "note": "从全书挑出 78 条，按人生阶段、生活领域和处境交叉浏览，附一份人生盘点问卷生成个人清单，另有分阶段的一页纸行动清单；不用注册、没有广告，打包下载的原稿要在公众号里领取，内容停在 2026-10-21 的版本",
+   "probes": [
+    {
+     "ok": true,
+     "status": 200,
+     "ms": 357,
+     "ip": "43.167.170.28",
+     "cdn": "nginx/1.24.0 (Ubuntu)",
+     "bytes": 24881
+    },
+    {
+     "ok": true,
+     "status": 200,
+     "ms": 80,
+     "ip": "43.167.170.28",
+     "cdn": "nginx/1.24.0 (Ubuntu)",
+     "bytes": 24881
+    },
+    {
+     "ok": true,
+     "status": 200,
+     "ms": 162,
+     "ip": "43.167.170.28",
+     "cdn": "nginx/1.24.0 (Ubuntu)",
+     "bytes": 24881
+    }
+   ],
+   "gh": null,
+   "signals": [
+    "条目数出现: 767 条",
+    "title: 卓越人生装备库 · 人生六程，每程都有该装的装备",
+    "含「证据」字段"
+   ]
+  },
+  {
+   "id": "www.heigeai.com/live",
+   "name": "随身读",
+   "author": "HeiGeAi",
+   "kind": "网站",
+   "url": "https://www.heigeai.com/live/",
+   "ghRepo": "HeiGeAi/heige-suishendu",
+   "note": "手机阅读站：打开就是目录，按处境、按换回什么找条目，记得读到哪，读过的条目原书改了会提醒，全书存进手机后断网也能读；不用注册、没有广告",
+   "probes": [
+    {
+     "ok": true,
+     "status": 200,
+     "ms": 1834,
+     "ip": "43.155.185.154",
+     "cdn": "nginx",
+     "bytes": 118567
+    },
+    {
+     "ok": true,
+     "status": 200,
+     "ms": 497,
+     "ip": "43.155.185.154",
+     "cdn": "nginx",
+     "bytes": 118567
+    },
+    {
+     "ok": true,
+     "status": 200,
+     "ms": 313,
+     "ip": "43.155.185.154",
+     "cdn": "nginx",
+     "bytes": 118567
+    }
+   ],
+   "gh": {
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-11-21T09:35:41Z",
+    "created_at": "2026-11-05T16:28:11Z",
+    "archived": false,
+    "license": "MIT",
+    "desc": "随身读：把开源书《高性价比人生指南》做成手机网站。打开就是目录，记得读到哪，断网也能读全书。液态玻璃风格，零依赖，MIT。",
+    "lastCommitAt": "2026-11-21T09:35:39Z",
+    "lastCommitMsg": "fix: guard async route races, HTML-entity search highlighting, progress import bounds, and"
+   },
+   "signals": [
+    "条目数出现: 772 条",
+    "页面日期: 2026-11-04",
+    "title: 随身读 · 高性价比人生指南",
+    "含「证据」字段"
+   ]
+  },
+  {
+   "id": "life.githsoft.com",
+   "name": "Sống Đáng Giá（越南语）",
+   "author": "tackelua",
+   "kind": "网站",
+   "url": "https://life.githsoft.com/",
+   "ghRepo": "tackelua/how-to-live-better-vi",
+   "note": "越南语阅读站：把两份越南语译本合在一起读，支持不带声调的越南语搜索和筛选，能收藏、导出、生成分享图片，另有越南常见误区小测验和按越南规定算的离职补偿、个税计算器；不用注册、没有广告（正文 CC BY 4.0，代码 MIT），非官方翻译",
+   "probes": [
+    {
+     "ok": true,
+     "status": 200,
+     "ms": 3617,
+     "ip": "104.21.74.123",
+     "cdn": "Cloudflare",
+     "bytes": 195411
+    },
+    {
+     "ok": true,
+     "status": 200,
+     "ms": 9748,
+     "ip": "104.21.74.123",
+     "cdn": "Cloudflare",
+     "bytes": 195411
+    },
+    {
+     "ok": true,
+     "status": 200,
+     "ms": 2040,
+     "ip": "104.21.74.123",
+     "cdn": "Cloudflare",
+     "bytes": 195411
+    }
+   ],
+   "gh": {
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-11-26T22:47:16Z",
+    "created_at": "2026-11-26T21:58:15Z",
+    "archived": false,
+    "license": "CC-BY-4.0",
+    "desc": "Trải nghiệm đọc hiện đại cho Cẩm nang Sống Đáng Giá (HowToLiveBetter tiếng Việt) — 36 chương Việt hóa, 10 chuyên đề dài, tự kiểm tra & tìm kiếm không dấu. Nội d",
+    "lastCommitAt": "2026-11-26T22:47:13Z",
+    "lastCommitMsg": "docs: add live URL https://life.githsoft.com and v1.1.1 features to README"
+   },
+   "signals": [
+    "title: Sống Đáng Giá · Cẩm nang sống thực chứng tiếng Việt (HowToLiveBetter)"
+   ]
+  },
+  {
+   "id": "xiedandan.github.io/LifeGuideMiniProgram",
+   "name": "高性价比人生指南攻略",
+   "author": "xiedandan",
+   "kind": "小程序",
+   "url": "https://xiedandan.github.io/LifeGuideMiniProgram/",
+   "ghRepo": "xiedandan/LifeGuideMiniProgram",
+   "note": "微信小程序：分类、收藏、每日一条、全文搜索，可按个人情况、性价比、证据等级和三项成本筛选，带生活自查，离线可用；不用注册、没有广告",
+   "probes": [
+    {
+     "ok": false,
+     "ms": 32583,
+     "err": "ECONNRESET",
+     "bytes": 0
+    },
+    {
+     "ok": true,
+     "status": 200,
+     "ms": 1903,
+     "ip": "185.199.110.153",
+     "cdn": "GitHub.com",
+     "bytes": 16887
+    },
+    {
+     "ok": true,
+     "status": 200,
+     "ms": 267,
+     "ip": "185.199.110.153",
+     "cdn": "GitHub.com",
+     "bytes": 16887
+    }
+   ],
+   "gh": {
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-10-19T14:08:28Z",
+    "created_at": "2026-10-19T14:02:03Z",
+    "archived": false,
+    "license": "Apache-2.0",
+    "desc": "高性价比人生指南微信小程序版",
+    "lastCommitAt": "2026-10-19T14:08:22Z",
+    "lastCommitMsg": "feat: 新增高性价比人生指南小程序官网单页及相关资源"
+   },
+   "signals": []
+  },
+  {
+   "id": "xiaxiangyun/LifeGuide",
+   "name": "高性价比LifeGuide",
+   "author": "xiaxiangyun",
+   "kind": "小程序",
+   "gh": null,
+   "note": "微信小程序（微信里搜「高性价比LifeGuide」）：浏览和筛选条目，能把条目一键设成习惯或待办；内置的条目是较早的版本",
+   "probes": [],
+   "signals": []
+  },
+  {
+   "id": "ziqi-wlb/live_better",
+   "name": "高性价比人生笔记",
+   "author": "ziqi-wlb",
+   "kind": "小程序",
+   "ghRepo": "ziqi-wlb/live_better",
+   "note": "微信小程序：按性价比、证据等级、三项成本和适用人群筛选，可以只看有争议的条目，收藏后按准备做、进行中、已完成记清单；不用注册、没有广告，不联网，数据只存在手机上",
+   "probes": [
+    {
+     "ok": false,
+     "ms": 18026,
+     "err": "timeout",
+     "bytes": 0
+    },
+    {
+     "ok": true,
+     "status": 200,
+     "ms": 10321,
+     "ip": "20.6.7.17",
+     "cdn": "github.com",
+     "bytes": 272232
+    },
+    {
+     "ok": true,
+     "status": 200,
+     "ms": 13535,
+     "ip": "20.6.7.17",
+     "cdn": "github.com",
+     "bytes": 272228
+    }
+   ],
+   "gh": {
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-11-06T05:47:55Z",
+    "created_at": "2026-10-31T03:57:39Z",
+    "archived": false,
+    "license": "NOASSERTION",
+    "desc": "",
+    "lastCommitAt": "2026-11-06T05:47:51Z",
+    "lastCommitMsg": "Keep the interstitial wired but disabled: cover ad alone for now"
+   },
+   "signals": []
+  },
+  {
+   "id": "fang6082/howtolivebetter-workbuddy-skill",
+   "name": "WorkBuddy 技能包",
+   "author": "fang6082",
+   "kind": "AI 技能",
+   "ghRepo": "fang6082/howtolivebetter-workbuddy-skill",
+   "note": "WorkBuddy 技能：全书正文内嵌在技能包里，问人生决策时先查书再回答，注明第几节第几条、成本、收益和证据等级；不用注册、没有广告",
+   "probes": [
+    {
+     "ok": true,
+     "status": 200,
+     "ms": 2970,
+     "ip": "20.6.7.17",
+     "cdn": "github.com",
+     "bytes": 207207
+    },
+    {
+     "ok": true,
+     "status": 200,
+     "ms": 7022,
+     "ip": "20.6.7.17",
+     "cdn": "github.com",
+     "bytes": 207207
+    },
+    {
+     "ok": true,
+     "status": 200,
+     "ms": 5004,
+     "ip": "20.6.7.17",
+     "cdn": "github.com",
+     "bytes": 207207
+    }
+   ],
+   "gh": {
+    "stars": 2,
+    "forks": 0,
+    "pushed_at": "2026-10-29T01:36:56Z",
+    "created_at": "2026-10-29T01:25:00Z",
+    "archived": false,
+    "license": null,
+    "desc": "",
+    "lastCommitAt": "2026-10-29T01:36:51Z",
+    "lastCommitMsg": "适配 WorkBuddy 两级目录限制：references 平铺（book-NN.md / doc-NN.md）"
+   },
+   "signals": [
+    "条目数出现: 767 条",
+    "页面日期: 2026-10-29",
+    "title: GitHub - fang6082/howtolivebetter-workbuddy-skill · GitHub",
     "含「证据」字段"
    ]
   }
