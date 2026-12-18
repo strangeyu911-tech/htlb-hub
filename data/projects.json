@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T15:19:11.637Z",
+ "generatedAt": "2026-12-18T15:25:58.490Z",
  "upstream": {
   "repo": "eternity4719/HowToLiveBetter",
   "readmeRaw": "https://raw.githubusercontent.com/eternity4719/HowToLiveBetter/main/README.md",
@@ -314,7 +314,7 @@
    "url": "https://cdyforever.github.io/how-to-live-better/",
    "linkLabel": "打开网站",
    "ghRepo": "cdyforever/how-to-live-better",
-   "note": "整本书渲染成**一个 HTML 文件**，双击就能看、断网也能读；每天早上 6 点自动按上游重新生成。",
+   "note": "全书渲染成**一个 HTML 文件**，双击就能看、断网也能读；每天早上 6 点自动按上游重新生成。",
    "tags": [
     "不用注册",
     "无广告",

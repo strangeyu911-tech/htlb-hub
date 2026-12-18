@@ -977,7 +977,7 @@ const ARTIFACT_PARSERS = {
       for (const f of retry) if (!(await fetchOne(f))) bad.push(f);
     }
     // ⚠️ 缺文件就**不给实测值**：只加总取到的那部分会得出一个偏小的假数字。
-    //    2026-12-18 踩过：34 个文件取到 20 个 → 报出「实测 384 条」，读者会以为这个技能包只有半本书。
+    //    2026-12-18 踩过：34 个文件取到 20 个 → 报出「实测 384 条」，读者会以为这个技能包只有一半内容。
     if (bad.length) {
       out.ev(`${files.length} 个 book 文件里 ${bad.length} 个没取到（${bad.slice(0, 4).join('、')}${bad.length > 4 ? '…' : ''}），无法给出可信实测`);
     } else {
