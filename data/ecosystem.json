@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T22:49:37.589Z",
+ "generatedAt": "2026-12-19T22:11:07.028Z",
  "definition": "条目数 = book/*.md 里的 ### 标题数（上游 tools/sync-stats.mjs 官方口径）；实际条数优先取该项目自己的产物文件，其次 sitemap/页面自述。",
  "upstream": {
   "repo": "eternity4719/HowToLiveBetter",
@@ -54,8 +54,8 @@
    "ownBuildTimeFrom": null,
    "carriedFrom": null,
    "sitemapLastmod": "2026-12-02T00:00:00.000Z",
-   "sitemapLastmodCount": 495,
-   "sitemapUrls": 495,
+   "sitemapLastmodCount": 507,
+   "sitemapUrls": 507,
    "contentMatch": {
     "hit": 782,
     "gold": 783,
@@ -68,7 +68,7 @@
     "首页 SSR 内联数据自带 total=785、chapterCount=35（TanStack Start 的 hydration payload）",
     "数据 chunk book-index-CasaHqlc.js（202 KB）逐条比对上游标题：782/783 = 99.9% → 正文是**构建期全量打包**，不是运行时拉取",
     "全站 JS 里没有任何 raw.githubusercontent / api.github.com 引用，也没有 /api/book、/api/entries 这类正文接口（404）→ 排除「运行时拉上游」",
-    "sitemap（/sitemap.xml）：495 个 URL，lastmod 最新 2026-12-02（共 495 个 lastmod，已取最大值）",
+    "sitemap（/sitemap.xml）：507 个 URL，lastmod 最新 2026-12-02（共 507 个 lastmod，已取最大值）",
     "页面文案自述 785 条（全文出现的其他数字：785）—— 仅作交叉参考，不是实测",
     "该条数首次出现在上游是 1b03ea88（2026-11-29 14:51）",
     "该站自己的 lastmod 最新到 2026-12-02 → 「内容时间」以此为准"
@@ -233,7 +233,7 @@
    "ownBuildTime": null,
    "ownBuildTimeFrom": null,
    "carriedFrom": null,
-   "sitemapLastmod": "2026-12-18T00:00:00.000Z",
+   "sitemapLastmod": "2026-12-19T00:00:00.000Z",
    "sitemapLastmodCount": 835,
    "sitemapUrls": 835,
    "contentMatch": null,
@@ -244,11 +244,11 @@
     "sync/fingerprint.json 自带 commit=2e130ee6、count=774，另有逐条哈希 774 条",
     "仓库同时带 tools/check_drift.py 与 tools/check_verbatim.py —— 该项目自带上游漂移检测与逐字校验",
     "产物文件：sync/fingerprint.json",
-    "sitemap（/sitemap.xml）：835 个 URL，lastmod 最新 2026-12-18（共 835 个 lastmod，已取最大值）",
+    "sitemap（/sitemap.xml）：835 个 URL，lastmod 最新 2026-12-19（共 835 个 lastmod，已取最大值）",
     "页面文案自述 785 条（全文出现的其他数字：785 / 123）—— 仅作交叉参考，不是实测",
-    "仓库最后提交 2026-12-18T01:39",
+    "仓库最后提交 2026-12-19T01:32",
     "该条数首次出现在上游是 6f1dd6ba（2026-11-25 18:21）",
-    "该站自己的 lastmod 最新到 2026-12-18 → 「内容时间」以此为准"
+    "该站自己的 lastmod 最新到 2026-12-19 → 「内容时间」以此为准"
    ],
    "ownVersionDate": "2026-11-28 09:13:46 +0800",
    "lagEntries": 11,
@@ -362,7 +362,7 @@
    "ownGeneratedAt": null,
    "ownBuildTime": null,
    "ownBuildTimeFrom": null,
-   "carriedFrom": "2026-12-18T15:06:03.419Z",
+   "carriedFrom": "2026-12-18T22:49:37.589Z",
    "sitemapLastmod": null,
    "sitemapLastmodCount": null,
    "sitemapUrls": null,
@@ -373,7 +373,7 @@
    "evidence": [
     "data/home.json 取不到: HTTP 403",
     "页面取不到: HTTP 403",
-    "⚠️ 本轮探针被挡（WAF / 网络），**沿用上次实测值 772 条**（来自 2026-12-18T15:06:03 那次运行）",
+    "⚠️ 本轮探针被挡（WAF / 网络），**沿用上次实测值 772 条**（来自 2026-12-18T22:49:37 那次运行）",
     "该条数首次出现在上游是 d2de3fc8（2026-11-04 14:29）"
    ],
    "ownVersionDate": null,
@@ -723,7 +723,7 @@
    "pageCounts": [],
    "ownVersion": "2e42ee1ff7cc41a76794dea07e78f6efb6226cc4",
    "ownVersionShort": "2e42ee1f",
-   "ownGeneratedAt": "2026-12-18T01:28:40Z",
+   "ownGeneratedAt": "2026-12-19T01:15:19Z",
    "ownBuildTime": null,
    "ownBuildTimeFrom": null,
    "carriedFrom": null,
@@ -735,9 +735,9 @@
    "subset": false,
    "subsetNote": null,
    "evidence": [
-    "data/stats.json 自带 upstream_commit=2e42ee1f、synced_at=2026-12-18T01:28:40Z、entries=785（35 节）",
+    "data/stats.json 自带 upstream_commit=2e42ee1f、synced_at=2026-12-19T01:15:19Z、entries=785（35 节）",
     "产物文件：data/stats.json",
-    "仓库最后提交 2026-12-18T01:28",
+    "仓库最后提交 2026-12-19T01:15",
     "该条数首次出现在上游是 1b03ea88（2026-11-29 14:51）"
    ],
    "ownVersionDate": "2026-12-09 10:16:02 +0800",
