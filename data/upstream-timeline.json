@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22T01:26:15.552Z",
+ "generatedAt": "2026-12-22T23:50:17.282Z",
  "source": "本地克隆上游仓库 + book/ 全量历史 diff 累积统计",
  "definition": "条目数 = book/*.md 里的 ### 标题数（上游 tools/sync-stats.mjs 官方口径）",
  "headSha": "8afd8fcca4e18c37f4e3b724f23e4e0dd3055fd0",
