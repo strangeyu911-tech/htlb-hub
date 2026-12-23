@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-22T23:51:22.460Z",
+ "generatedAt": "2026-12-23T23:45:34.426Z",
  "definition": "条目数 = book/*.md 里的 ### 标题数（上游 tools/sync-stats.mjs 官方口径）；实际条数优先取该项目自己的产物文件，其次 sitemap/页面自述。",
  "upstream": {
   "repo": "eternity4719/HowToLiveBetter",
   "headSha": "8afd8fcca4e18c37f4e3b724f23e4e0dd3055fd0",
   "headDate": "2026-12-21T02:07:26.000Z",
   "entries": 785,
-  "totalCommits": 565,
+  "totalCommits": 566,
   "bookFiles": 35
  },
  "methods": {
@@ -233,7 +233,7 @@
    "ownBuildTime": null,
    "ownBuildTimeFrom": null,
    "carriedFrom": null,
-   "sitemapLastmod": "2026-12-22T00:00:00.000Z",
+   "sitemapLastmod": "2026-12-23T00:00:00.000Z",
    "sitemapLastmodCount": 835,
    "sitemapUrls": 835,
    "contentMatch": null,
@@ -244,11 +244,11 @@
     "sync/fingerprint.json 自带 commit=2e130ee6、count=774，另有逐条哈希 774 条",
     "仓库同时带 tools/check_drift.py 与 tools/check_verbatim.py —— 该项目自带上游漂移检测与逐字校验",
     "产物文件：sync/fingerprint.json",
-    "sitemap（/sitemap.xml）：835 个 URL，lastmod 最新 2026-12-22（共 835 个 lastmod，已取最大值）",
+    "sitemap（/sitemap.xml）：835 个 URL，lastmod 最新 2026-12-23（共 835 个 lastmod，已取最大值）",
     "页面文案自述 785 条（全文出现的其他数字：785 / 123）—— 仅作交叉参考，不是实测",
-    "仓库最后提交 2026-12-22T03:28",
+    "仓库最后提交 2026-12-23T02:46",
     "该条数首次出现在上游是 6f1dd6ba（2026-11-25 18:21）",
-    "该站自己的 lastmod 最新到 2026-12-22 → 「内容时间」以此为准"
+    "该站自己的 lastmod 最新到 2026-12-23 → 「内容时间」以此为准"
    ],
    "ownVersionDate": "2026-11-28 09:13:46 +0800",
    "lagEntries": 11,
@@ -362,7 +362,7 @@
    "ownGeneratedAt": null,
    "ownBuildTime": null,
    "ownBuildTimeFrom": null,
-   "carriedFrom": "2026-12-22T01:27:34.969Z",
+   "carriedFrom": "2026-12-22T23:51:22.460Z",
    "sitemapLastmod": null,
    "sitemapLastmodCount": null,
    "sitemapUrls": null,
@@ -373,7 +373,7 @@
    "evidence": [
     "data/home.json 取不到: HTTP 403",
     "页面取不到: HTTP 403",
-    "⚠️ 本轮探针被挡（WAF / 网络），**沿用上次实测值 772 条**（来自 2026-12-22T01:27:34 那次运行）",
+    "⚠️ 本轮探针被挡（WAF / 网络），**沿用上次实测值 772 条**（来自 2026-12-22T23:51:22 那次运行）",
     "该条数首次出现在上游是 d2de3fc8（2026-11-04 14:29）"
    ],
    "ownVersionDate": null,
@@ -723,7 +723,7 @@
    "pageCounts": [],
    "ownVersion": "c19aac97cb9c62febafe869342fe123722e667b0",
    "ownVersionShort": "c19aac97",
-   "ownGeneratedAt": "2026-12-22T03:19:00Z",
+   "ownGeneratedAt": "2026-12-23T02:15:47Z",
    "ownBuildTime": null,
    "ownBuildTimeFrom": null,
    "carriedFrom": null,
@@ -735,9 +735,9 @@
    "subset": false,
    "subsetNote": null,
    "evidence": [
-    "data/stats.json 自带 upstream_commit=c19aac97、synced_at=2026-12-22T03:19:00Z、entries=785（35 节）",
+    "data/stats.json 自带 upstream_commit=c19aac97、synced_at=2026-12-23T02:15:47Z、entries=785（35 节）",
     "产物文件：data/stats.json",
-    "仓库最后提交 2026-12-22T03:19",
+    "仓库最后提交 2026-12-23T02:15",
     "该条数首次出现在上游是 1b03ea88（2026-11-29 14:51）"
    ],
    "ownVersionDate": "2026-12-21 10:24:41 +0800",
@@ -919,7 +919,7 @@
     "meta.json 里另带按节归组的条目标题表，可与 index.json 交叉核对",
     "产物文件：src/content.json",
     "页面文案自述 772 条（全文出现的其他数字：772）—— 仅作交叉参考，不是实测",
-    "仓库最后提交 2026-12-20T15:40",
+    "仓库最后提交 2026-12-23T17:53",
     "该条数首次出现在上游是 d2de3fc8（2026-11-04 14:29）"
    ],
    "ownVersionDate": null,

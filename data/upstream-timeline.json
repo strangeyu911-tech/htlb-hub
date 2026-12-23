@@ -1,12 +1,13 @@
 {
- "generatedAt": "2026-12-22T23:50:17.282Z",
+ "generatedAt": "2026-12-23T23:43:46.610Z",
  "source": "本地克隆上游仓库 + book/ 全量历史 diff 累积统计",
  "definition": "条目数 = book/*.md 里的 ### 标题数（上游 tools/sync-stats.mjs 官方口径）",
  "headSha": "8afd8fcca4e18c37f4e3b724f23e4e0dd3055fd0",
  "headEntries": 785,
- "totalCommits": 565,
- "totalCommitsAll": 565,
+ "totalCommits": 566,
+ "totalCommitsAll": 566,
  "allCommits": {
+  "008e5d20ca17d39f9ee666adc95e1d030159d0d3": "2026-12-23 20:17:55 +0800",
   "c19aac97cb9c62febafe869342fe123722e667b0": "2026-12-21 10:24:41 +0800",
   "4b39a2b30eac9c95c86776b221f42913133ad883": "2026-12-21 10:21:22 +0800",
   "00d92935040447c60682041880fd47c1bd45781e": "2026-12-21 10:14:58 +0800",
