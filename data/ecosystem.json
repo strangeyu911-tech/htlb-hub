@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-25T23:28:52.421Z",
+ "generatedAt": "2026-12-26T22:48:29.503Z",
  "definition": "条目数 = book/*.md 里的 ### 标题数（上游 tools/sync-stats.mjs 官方口径）；实际条数优先取该项目自己的产物文件，其次 sitemap/页面自述。",
  "upstream": {
   "repo": "eternity4719/HowToLiveBetter",
-  "headSha": "8afd8fcca4e18c37f4e3b724f23e4e0dd3055fd0",
-  "headDate": "2026-12-21T02:07:26.000Z",
-  "entries": 785,
-  "totalCommits": 566,
+  "headSha": "a4dd5a876afc5d036a697608bf7d68df957f54ea",
+  "headDate": "2026-12-26T06:22:23.000Z",
+  "entries": 786,
+  "totalCommits": 571,
   "bookFiles": 35
  },
  "methods": {
@@ -20,14 +20,14 @@
  "stats": {
   "total": 26,
   "measured": 20,
-  "carried": 2,
-  "withOwnVersion": 6,
+  "carried": 1,
+  "withOwnVersion": 7,
   "runtime": 2,
   "subset": 1,
-  "sync": 8,
-  "lagging": 12,
+  "sync": 1,
+  "lagging": 19,
   "unknown": 3,
-  "highConfidence": 21,
+  "highConfidence": 22,
   "hasSitemapLastmod": 5
  },
  "projects": [
@@ -58,7 +58,7 @@
    "sitemapUrls": 513,
    "contentMatch": {
     "hit": 772,
-    "gold": 783,
+    "gold": 784,
     "chunk": "book-index-CasaHqlc.js"
    },
    "runtimeFetch": false,
@@ -66,7 +66,7 @@
    "subsetNote": null,
    "evidence": [
     "首页 SSR 内联数据自带 total=785、chapterCount=35（TanStack Start 的 hydration payload）",
-    "数据 chunk book-index-CasaHqlc.js（202 KB）逐条比对上游标题：772/783 = 98.6% → 正文是**构建期全量打包**，不是运行时拉取",
+    "数据 chunk book-index-CasaHqlc.js（202 KB）逐条比对上游标题：772/784 = 98.5% → 正文是**构建期全量打包**，不是运行时拉取",
     "全站 JS 里没有任何 raw.githubusercontent / api.github.com 引用，也没有 /api/book、/api/entries 这类正文接口（404）→ 排除「运行时拉上游」",
     "sitemap（/sitemap.xml）：513 个 URL，lastmod 最新 2026-12-02（共 513 个 lastmod，已取最大值）",
     "页面文案自述 785 条（全文出现的其他数字：785）—— 仅作交叉参考，不是实测",
@@ -74,11 +74,11 @@
     "该站自己的 lastmod 最新到 2026-12-02 → 「内容时间」以此为准"
    ],
    "ownVersionDate": null,
-   "lagEntries": 0,
+   "lagEntries": 1,
    "lagEntriesFrom": 785,
-   "lagDays": 19.1,
+   "lagDays": 24.3,
    "lagDaysFrom": "sitemap-lastmod",
-   "status": "sync"
+   "status": "lag"
   },
   {
    "id": "life.warpnav.com",
@@ -97,11 +97,11 @@
    "ownVersion": null,
    "ownVersionShort": null,
    "ownGeneratedAt": null,
-   "ownBuildTime": "2026-12-02",
+   "ownBuildTime": "2026-12-26",
    "ownBuildTimeFrom": "更新记录页最新一条",
    "carriedFrom": null,
-   "sitemapLastmod": "2026-11-13T00:00:00.000Z",
-   "sitemapLastmodCount": 25,
+   "sitemapLastmod": "2026-12-02T00:00:00.000Z",
+   "sitemapLastmodCount": 28,
    "sitemapUrls": 831,
    "contentMatch": null,
    "runtimeFetch": false,
@@ -109,18 +109,18 @@
    "subsetNote": null,
    "evidence": [
     "sitemap-0.xml 共 831 个 URL：逐条页 /tips/tip-<hash>/ 776 个 + 具名条页 9 个 = **785 条**；另有 35 个章节页（与上游 34 节吻合）",
-    "更新记录页最新一条是 2026-12-02 → 「内容时间」以此为准",
+    "更新记录页最新一条是 2026-12-26 → 「内容时间」以此为准",
     "sitemap 是索引（在 /sitemap-index.xml），跟进第一个子 sitemap：/sitemap-0.xml",
-    "sitemap（/sitemap-0.xml）：831 个 URL，lastmod 最新 2026-11-13（共 25 个 lastmod，已取最大值）",
+    "sitemap（/sitemap-0.xml）：831 个 URL，lastmod 最新 2026-12-02（共 28 个 lastmod，已取最大值）",
     "该条数首次出现在上游是 1b03ea88（2026-11-29 14:51）",
-    "站点自己的构建/修订时间 2026-12-02（来源：更新记录页最新一条）→ 「内容时间」以此为准"
+    "站点自己的构建/修订时间 2026-12-26（来源：更新记录页最新一条）→ 「内容时间」以此为准"
    ],
    "ownVersionDate": null,
-   "lagEntries": 0,
+   "lagEntries": 1,
    "lagEntriesFrom": 785,
-   "lagDays": 19.1,
+   "lagDays": 0.3,
    "lagDaysFrom": "更新记录页最新一条",
-   "status": "sync"
+   "status": "lag"
   },
   {
    "id": "life.xfun.fun",
@@ -156,11 +156,11 @@
     "该条数首次出现在上游是 1b03ea88（2026-11-29 14:51）"
    ],
    "ownVersionDate": null,
-   "lagEntries": 0,
+   "lagEntries": 1,
    "lagEntriesFrom": 785,
-   "lagDays": 21.8,
+   "lagDays": 27,
    "lagDaysFrom": "count-first-seen",
-   "status": "sync"
+   "status": "lag"
   },
   {
    "id": "how2livebetter.net",
@@ -204,11 +204,11 @@
     "站点自己的构建/修订时间 2026-12-24（来源：章节 Markdown 文件头的 updated 字段）→ 「内容时间」以此为准"
    ],
    "ownVersionDate": null,
-   "lagEntries": 0,
+   "lagEntries": 1,
    "lagEntriesFrom": 785,
-   "lagDays": 0,
+   "lagDays": 2.3,
    "lagDaysFrom": "章节 Markdown 文件头的 updated 字段",
-   "status": "sync"
+   "status": "lag"
   },
   {
    "id": "better.aigcwei.cn",
@@ -218,7 +218,7 @@
    "url": "https://better.aigcwei.cn/",
    "ghRepo": "Helioswei/HowToLiveBetter-Kit",
    "method": "artifact",
-   "actualEntries": 785,
+   "actualEntries": 786,
    "selfDeclared": 785,
    "selfDeclaredFrom": "页面文案首个「N 条」",
    "basis": "measured",
@@ -227,13 +227,13 @@
     785,
     123
    ],
-   "ownVersion": "008e5d20ca17d39f9ee666adc95e1d030159d0d3",
-   "ownVersionShort": "008e5d20",
+   "ownVersion": "f47ddcde08955b6d89d22a3723bab213d01a6082",
+   "ownVersionShort": "f47ddcde",
    "ownGeneratedAt": null,
    "ownBuildTime": null,
    "ownBuildTimeFrom": null,
    "carriedFrom": null,
-   "sitemapLastmod": "2026-12-25T00:00:00.000Z",
+   "sitemapLastmod": "2026-12-26T00:00:00.000Z",
    "sitemapLastmodCount": 835,
    "sitemapUrls": 835,
    "contentMatch": null,
@@ -241,19 +241,19 @@
    "subset": false,
    "subsetNote": null,
    "evidence": [
-    "sync/fingerprint.json 自带 commit=008e5d20、count=785，另有逐条哈希 785 条",
+    "sync/fingerprint.json 自带 commit=f47ddcde、count=786，另有逐条哈希 786 条",
     "仓库同时带 tools/check_drift.py 与 tools/check_verbatim.py —— 该项目自带上游漂移检测与逐字校验",
     "产物文件：sync/fingerprint.json",
-    "sitemap（/sitemap.xml）：835 个 URL，lastmod 最新 2026-12-25（共 835 个 lastmod，已取最大值）",
+    "sitemap（/sitemap.xml）：835 个 URL，lastmod 最新 2026-12-26（共 835 个 lastmod，已取最大值）",
     "页面文案自述 785 条（全文出现的其他数字：785 / 123）—— 仅作交叉参考，不是实测",
-    "仓库最后提交 2026-12-25T21:13",
-    "该条数首次出现在上游是 1b03ea88（2026-11-29 14:51）",
-    "该站自己的 lastmod 最新到 2026-12-25 → 「内容时间」以此为准"
+    "仓库最后提交 2026-12-26T10:53",
+    "该条数首次出现在上游是 a4dd5a87（2026-12-26 14:22）",
+    "该站自己的 lastmod 最新到 2026-12-26 → 「内容时间」以此为准"
    ],
-   "ownVersionDate": "2026-12-23 20:17:55 +0800",
+   "ownVersionDate": "2026-12-26 14:32:47 +0800",
    "lagEntries": 0,
-   "lagEntriesFrom": 785,
-   "lagDays": 0,
+   "lagEntriesFrom": 786,
+   "lagDays": 0.3,
    "lagDaysFrom": "sitemap-lastmod",
    "status": "sync"
   },
@@ -295,9 +295,9 @@
     "该条数首次出现在上游是 769dfc62（2026-10-10 17:52）"
    ],
    "ownVersionDate": null,
-   "lagEntries": 108,
+   "lagEntries": 109,
    "lagEntriesFrom": 677,
-   "lagDays": 71.7,
+   "lagDays": 76.9,
    "lagDaysFrom": "count-first-seen",
    "status": "lag"
   },
@@ -337,9 +337,9 @@
     "该站自己的 lastmod 最新到 2026-10-05 → 「内容时间」以此为准"
    ],
    "ownVersionDate": null,
-   "lagEntries": 127,
+   "lagEntries": 128,
    "lagEntriesFrom": 658,
-   "lagDays": 77.1,
+   "lagDays": 82.3,
    "lagDaysFrom": "sitemap-lastmod",
    "status": "lag"
   },
@@ -362,7 +362,7 @@
    "ownGeneratedAt": null,
    "ownBuildTime": null,
    "ownBuildTimeFrom": null,
-   "carriedFrom": "2026-12-24T23:29:46.497Z",
+   "carriedFrom": "2026-12-25T23:28:52.421Z",
    "sitemapLastmod": null,
    "sitemapLastmodCount": null,
    "sitemapUrls": null,
@@ -373,13 +373,13 @@
    "evidence": [
     "data/home.json 取不到: HTTP 403",
     "页面取不到: HTTP 403",
-    "⚠️ 本轮探针被挡（WAF / 网络），**沿用上次实测值 772 条**（来自 2026-12-24T23:29:46 那次运行）",
+    "⚠️ 本轮探针被挡（WAF / 网络），**沿用上次实测值 772 条**（来自 2026-12-25T23:28:52 那次运行）",
     "该条数首次出现在上游是 d2de3fc8（2026-11-04 14:29）"
    ],
    "ownVersionDate": null,
-   "lagEntries": 13,
+   "lagEntries": 14,
    "lagEntriesFrom": 772,
-   "lagDays": 46.8,
+   "lagDays": 52,
    "lagDaysFrom": "count-first-seen",
    "status": "lag"
   },
@@ -390,19 +390,19 @@
    "author": "Fitem",
    "url": "https://www.howtolivebetter.cn/",
    "ghRepo": null,
-   "method": "page",
+   "method": "artifact",
    "actualEntries": 767,
    "selfDeclared": null,
    "selfDeclaredFrom": null,
-   "basis": "carried",
-   "confidence": "medium",
+   "basis": "measured",
+   "confidence": "high",
    "pageCounts": [],
-   "ownVersion": null,
-   "ownVersionShort": null,
+   "ownVersion": "e2605d3e2242bd6216c9255192b8a8957a08c55a",
+   "ownVersionShort": "e2605d3e",
    "ownGeneratedAt": null,
-   "ownBuildTime": null,
-   "ownBuildTimeFrom": null,
-   "carriedFrom": "2026-12-24T23:29:46.497Z",
+   "ownBuildTime": "2026-10-22T13:07:23.139Z",
+   "ownBuildTimeFrom": "content.json 的 manifest.importedAt",
+   "carriedFrom": null,
    "sitemapLastmod": null,
    "sitemapLastmodCount": null,
    "sitemapUrls": null,
@@ -411,16 +411,18 @@
    "subset": false,
    "subsetNote": null,
    "evidence": [
-    "content.json 取不到: HTTP 0 fetch failed",
-    "页面取不到: HTTP 0",
-    "⚠️ 本轮探针被挡（WAF / 网络），**沿用上次实测值 767 条**（来自 2026-12-24T23:29:46 那次运行）",
-    "该条数首次出现在上游是 f38cb6ae（2026-10-19 12:55）"
+    "读它自己的构建产物 content.json（7618 KB）：manifest.entryCount = 767，entries 数组实长 767、revisions 实长 2143",
+    "两条信号一致（manifest.entryCount = entries.length = 767）",
+    "manifest.chapterCount = 34（与上游 34 节吻合）",
+    "★ 它把上游 commit 与源仓库地址直接写进 manifest：e2605d3e（导入于 2026-10-22T13:07）—— 生态里少见的可核验做法",
+    "该条数首次出现在上游是 f38cb6ae（2026-10-19 12:55）",
+    "站点自己的构建/修订时间 2026-10-22T13:07（来源：content.json 的 manifest.importedAt）→ 「内容时间」以此为准"
    ],
-   "ownVersionDate": null,
-   "lagEntries": 18,
+   "ownVersionDate": "2026-10-21 15:18:00 +0800",
+   "lagEntries": 19,
    "lagEntriesFrom": 767,
-   "lagDays": 62.9,
-   "lagDaysFrom": "count-first-seen",
+   "lagDays": 64.7,
+   "lagDaysFrom": "content.json 的 manifest.importedAt",
    "status": "lag"
   },
   {
@@ -461,9 +463,9 @@
     "该站自己的 lastmod 最新到 2026-10-24 → 「内容时间」以此为准"
    ],
    "ownVersionDate": null,
-   "lagEntries": 18,
+   "lagEntries": 19,
    "lagEntriesFrom": 767,
-   "lagDays": 58.1,
+   "lagDays": 63.3,
    "lagDaysFrom": "sitemap-lastmod",
    "status": "lag"
   },
@@ -501,9 +503,9 @@
     "该条数首次出现在上游是 f38cb6ae（2026-10-19 12:55）"
    ],
    "ownVersionDate": null,
-   "lagEntries": 18,
+   "lagEntries": 19,
    "lagEntriesFrom": 767,
-   "lagDays": 62.9,
+   "lagDays": 68.1,
    "lagDaysFrom": "count-first-seen",
    "status": "lag"
   },
@@ -543,9 +545,9 @@
     "该条数首次出现在上游是 f38cb6ae（2026-10-19 12:55）"
    ],
    "ownVersionDate": null,
-   "lagEntries": 18,
+   "lagEntries": 19,
    "lagEntriesFrom": 767,
-   "lagDays": 62.9,
+   "lagDays": 68.1,
    "lagDaysFrom": "count-first-seen",
    "status": "lag"
   },
@@ -620,9 +622,9 @@
     "该条数首次出现在上游是 92ee0409（2026-10-14 19:12）"
    ],
    "ownVersionDate": "2026-10-15 17:37:50 +0800",
-   "lagEntries": 20,
+   "lagEntries": 21,
    "lagEntriesFrom": 765,
-   "lagDays": 67.6,
+   "lagDays": 72.8,
    "lagDaysFrom": "count-first-seen",
    "status": "lag"
   },
@@ -721,7 +723,7 @@
    "pageCounts": [],
    "ownVersion": "008e5d20ca17d39f9ee666adc95e1d030159d0d3",
    "ownVersionShort": "008e5d20",
-   "ownGeneratedAt": "2026-12-25T02:31:43Z",
+   "ownGeneratedAt": "2026-12-26T02:18:17Z",
    "ownBuildTime": null,
    "ownBuildTimeFrom": null,
    "carriedFrom": null,
@@ -733,17 +735,17 @@
    "subset": false,
    "subsetNote": null,
    "evidence": [
-    "data/stats.json 自带 upstream_commit=008e5d20、synced_at=2026-12-25T02:31:43Z、entries=785（35 节）",
+    "data/stats.json 自带 upstream_commit=008e5d20、synced_at=2026-12-26T02:18:17Z、entries=785（35 节）",
     "产物文件：data/stats.json",
-    "仓库最后提交 2026-12-25T02:31",
+    "仓库最后提交 2026-12-26T02:18",
     "该条数首次出现在上游是 1b03ea88（2026-11-29 14:51）"
    ],
    "ownVersionDate": "2026-12-23 20:17:55 +0800",
-   "lagEntries": 0,
+   "lagEntries": 1,
    "lagEntriesFrom": 785,
-   "lagDays": 21.8,
+   "lagDays": 27,
    "lagDaysFrom": "count-first-seen",
-   "status": "sync"
+   "status": "lag"
   },
   {
    "id": "robiNeo2045/comics",
@@ -778,9 +780,9 @@
     "该条数首次出现在上游是 5a36eaf8（2026-10-09 19:40）"
    ],
    "ownVersionDate": null,
-   "lagEntries": 109,
+   "lagEntries": 110,
    "lagEntriesFrom": 676,
-   "lagDays": 72.6,
+   "lagDays": 77.8,
    "lagDaysFrom": "count-first-seen",
    "status": "lag"
   },
@@ -833,11 +835,11 @@
     "站点自己的构建/修订时间 2026-12-23 20:17（来源：提交信息里写明的上游 commit）→ 「内容时间」以此为准"
    ],
    "ownVersionDate": "2026-12-23 20:17:55 +0800",
-   "lagEntries": 0,
+   "lagEntries": 1,
    "lagEntriesFrom": 785,
-   "lagDays": 0,
+   "lagDays": 2.8,
    "lagDaysFrom": "提交信息里写明的上游 commit",
-   "status": "sync"
+   "status": "lag"
   },
   {
    "id": "livebetter2026.cn",
@@ -871,7 +873,7 @@
    "evidence": [
     "首页自述：从《高性价比人生指南》767 条原稿中精选 78 条，按六个人生阶段与五个维度重编",
     "上游对它写明「内容停在 2026-10-21 的版本」→ 它是**精选重编**、不是全书转存",
-    "⚠️ 它的 78 条是**有意挑选的子集**，不能与上游 785 条相减算落后 —— 那会把设计选择误报成同步缺口，故本站不把它计入落后排名",
+    "⚠️ 它的 78 条是**有意挑选的子集**，不能与上游 786 条相减算落后 —— 那会把设计选择误报成同步缺口，故本站不把它计入落后排名",
     "sitemap（/sitemap.xml）：96 个 URL（无 lastmod）",
     "页面文案自述 767 条（全文出现的其他数字：767）—— 仅作交叉参考，不是实测"
    ],
@@ -879,7 +881,7 @@
    "status": "subset",
    "lagEntries": null,
    "lagEntriesFrom": null,
-   "lagDays": 61.1,
+   "lagDays": 66.3,
    "lagDaysFrom": "上游 衍生项目.md 写明的内容版本日期"
   },
   {
@@ -921,9 +923,9 @@
     "该条数首次出现在上游是 d2de3fc8（2026-11-04 14:29）"
    ],
    "ownVersionDate": null,
-   "lagEntries": 13,
+   "lagEntries": 14,
    "lagEntriesFrom": 772,
-   "lagDays": 46.8,
+   "lagDays": 52,
    "lagDaysFrom": "count-first-seen",
    "status": "lag"
   },
@@ -963,11 +965,11 @@
     "该条数首次出现在上游是 1b03ea88（2026-11-29 14:51）"
    ],
    "ownVersionDate": null,
-   "lagEntries": 0,
+   "lagEntries": 1,
    "lagEntriesFrom": 785,
-   "lagDays": 21.8,
+   "lagDays": 27,
    "lagDaysFrom": "count-first-seen",
-   "status": "sync"
+   "status": "lag"
   },
   {
    "id": "xiedandan.github.io/LifeGuideMiniProgram",
@@ -1079,9 +1081,9 @@
     "该条数首次出现在上游是 f38cb6ae（2026-10-19 12:55）"
    ],
    "ownVersionDate": null,
-   "lagEntries": 18,
+   "lagEntries": 19,
    "lagEntriesFrom": 767,
-   "lagDays": 62.9,
+   "lagDays": 68.1,
    "lagDaysFrom": "count-first-seen",
    "status": "lag"
   },
@@ -1121,9 +1123,9 @@
     "该条数首次出现在上游是 f38cb6ae（2026-10-19 12:55）"
    ],
    "ownVersionDate": null,
-   "lagEntries": 18,
+   "lagEntries": 19,
    "lagEntriesFrom": 767,
-   "lagDays": 62.9,
+   "lagDays": 68.1,
    "lagDaysFrom": "count-first-seen",
    "status": "lag"
   }
