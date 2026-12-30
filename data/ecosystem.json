@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-29T02:26:43.722Z",
+ "generatedAt": "2026-12-30T00:40:20.979Z",
  "definition": "条目数 = book/*.md 里的 ### 标题数（上游 tools/sync-stats.mjs 官方口径）；实际条数优先取该项目自己的产物文件，其次 sitemap/页面自述。",
  "upstream": {
   "repo": "eternity4719/HowToLiveBetter",
-  "headSha": "a4dd5a876afc5d036a697608bf7d68df957f54ea",
-  "headDate": "2026-12-26T06:22:23.000Z",
+  "headSha": "f815023febc29efecb7e128aa744b50437d8b2f7",
+  "headDate": "2026-12-29T12:15:52.000Z",
   "entries": 786,
-  "totalCommits": 571,
+  "totalCommits": 572,
   "bookFiles": 35
  },
  "methods": {
@@ -76,7 +76,7 @@
    "ownVersionDate": null,
    "lagEntries": 1,
    "lagEntriesFrom": 785,
-   "lagDays": 24.3,
+   "lagDays": 27.5,
    "lagDaysFrom": "sitemap-lastmod",
    "status": "lag"
   },
@@ -118,7 +118,7 @@
    "ownVersionDate": null,
    "lagEntries": 1,
    "lagEntriesFrom": 785,
-   "lagDays": 0.3,
+   "lagDays": 3.5,
    "lagDaysFrom": "更新记录页最新一条",
    "status": "lag"
   },
@@ -158,7 +158,7 @@
    "ownVersionDate": null,
    "lagEntries": 1,
    "lagEntriesFrom": 785,
-   "lagDays": 27,
+   "lagDays": 30.2,
    "lagDaysFrom": "count-first-seen",
    "status": "lag"
   },
@@ -206,7 +206,7 @@
    "ownVersionDate": null,
    "lagEntries": 1,
    "lagEntriesFrom": 785,
-   "lagDays": 0,
+   "lagDays": 2.5,
    "lagDaysFrom": "章节 Markdown 文件头的 updated 字段",
    "status": "lag"
   },
@@ -227,13 +227,13 @@
     786,
     123
    ],
-   "ownVersion": "f47ddcde08955b6d89d22a3723bab213d01a6082",
-   "ownVersionShort": "f47ddcde",
+   "ownVersion": "f815023febc29efecb7e128aa744b50437d8b2f7",
+   "ownVersionShort": "f815023f",
    "ownGeneratedAt": null,
    "ownBuildTime": null,
    "ownBuildTimeFrom": null,
    "carriedFrom": null,
-   "sitemapLastmod": "2026-12-28T00:00:00.000Z",
+   "sitemapLastmod": "2026-12-29T00:00:00.000Z",
    "sitemapLastmodCount": 836,
    "sitemapUrls": 836,
    "contentMatch": null,
@@ -241,19 +241,20 @@
    "subset": false,
    "subsetNote": null,
    "evidence": [
-    "sync/fingerprint.json 自带 commit=f47ddcde、count=786，另有逐条哈希 786 条",
+    "sync/fingerprint.json 自带 commit=f815023f、count=786，另有逐条哈希 786 条",
+    "它的 commit 与上游当前 HEAD（f815023f）完全一致 → 逐条内容已对齐，不存在「落后」",
     "仓库同时带 tools/check_drift.py 与 tools/check_verbatim.py —— 该项目自带上游漂移检测与逐字校验",
     "产物文件：sync/fingerprint.json",
-    "sitemap（/sitemap.xml）：836 个 URL，lastmod 最新 2026-12-28（共 836 个 lastmod，已取最大值）",
+    "sitemap（/sitemap.xml）：836 个 URL，lastmod 最新 2026-12-29（共 836 个 lastmod，已取最大值）",
     "页面文案自述 786 条（全文出现的其他数字：786 / 123）—— 仅作交叉参考，不是实测",
-    "仓库最后提交 2026-12-28T02:18",
+    "仓库最后提交 2026-12-29T22:05",
     "该条数首次出现在上游是 a4dd5a87（2026-12-26 14:22）",
-    "该站自己的 lastmod 最新到 2026-12-28 → 「内容时间」以此为准"
+    "该站自己的 lastmod 最新到 2026-12-29 → 「内容时间」以此为准"
    ],
-   "ownVersionDate": "2026-12-26 14:32:47 +0800",
+   "ownVersionDate": "2026-12-29 20:15:52 +0800",
    "lagEntries": 0,
    "lagEntriesFrom": 786,
-   "lagDays": 0,
+   "lagDays": 0.5,
    "lagDaysFrom": "sitemap-lastmod",
    "status": "sync"
   },
@@ -297,7 +298,7 @@
    "ownVersionDate": null,
    "lagEntries": 109,
    "lagEntriesFrom": 677,
-   "lagDays": 76.9,
+   "lagDays": 80.1,
    "lagDaysFrom": "count-first-seen",
    "status": "lag"
   },
@@ -339,7 +340,7 @@
    "ownVersionDate": null,
    "lagEntries": 128,
    "lagEntriesFrom": 658,
-   "lagDays": 82.3,
+   "lagDays": 85.5,
    "lagDaysFrom": "sitemap-lastmod",
    "status": "lag"
   },
@@ -362,7 +363,7 @@
    "ownGeneratedAt": null,
    "ownBuildTime": null,
    "ownBuildTimeFrom": null,
-   "carriedFrom": "2026-12-27T22:55:05.750Z",
+   "carriedFrom": "2026-12-29T02:26:43.722Z",
    "sitemapLastmod": null,
    "sitemapLastmodCount": null,
    "sitemapUrls": null,
@@ -373,13 +374,13 @@
    "evidence": [
     "data/home.json 取不到: HTTP 403",
     "页面取不到: HTTP 403",
-    "⚠️ 本轮探针被挡（WAF / 网络），**沿用上次实测值 772 条**（来自 2026-12-27T22:55:05 那次运行）",
+    "⚠️ 本轮探针被挡（WAF / 网络），**沿用上次实测值 772 条**（来自 2026-12-29T02:26:43 那次运行）",
     "该条数首次出现在上游是 d2de3fc8（2026-11-04 14:29）"
    ],
    "ownVersionDate": null,
    "lagEntries": 14,
    "lagEntriesFrom": 772,
-   "lagDays": 52,
+   "lagDays": 55.2,
    "lagDaysFrom": "count-first-seen",
    "status": "lag"
   },
@@ -421,7 +422,7 @@
    "ownVersionDate": "2026-10-21 15:18:00 +0800",
    "lagEntries": 19,
    "lagEntriesFrom": 767,
-   "lagDays": 64.7,
+   "lagDays": 68,
    "lagDaysFrom": "content.json 的 manifest.importedAt",
    "status": "lag"
   },
@@ -465,7 +466,7 @@
    "ownVersionDate": null,
    "lagEntries": 19,
    "lagEntriesFrom": 767,
-   "lagDays": 63.3,
+   "lagDays": 66.5,
    "lagDaysFrom": "sitemap-lastmod",
    "status": "lag"
   },
@@ -505,7 +506,7 @@
    "ownVersionDate": null,
    "lagEntries": 19,
    "lagEntriesFrom": 767,
-   "lagDays": 68.1,
+   "lagDays": 71.3,
    "lagDaysFrom": "count-first-seen",
    "status": "lag"
   },
@@ -547,7 +548,7 @@
    "ownVersionDate": null,
    "lagEntries": 19,
    "lagEntriesFrom": 767,
-   "lagDays": 68.1,
+   "lagDays": 71.3,
    "lagDaysFrom": "count-first-seen",
    "status": "lag"
   },
@@ -624,7 +625,7 @@
    "ownVersionDate": "2026-10-15 17:37:50 +0800",
    "lagEntries": 21,
    "lagEntriesFrom": 765,
-   "lagDays": 72.8,
+   "lagDays": 76,
    "lagDaysFrom": "count-first-seen",
    "status": "lag"
   },
@@ -723,7 +724,7 @@
    "pageCounts": [],
    "ownVersion": "f47ddcde08955b6d89d22a3723bab213d01a6082",
    "ownVersionShort": "f47ddcde",
-   "ownGeneratedAt": "2026-12-28T02:06:47Z",
+   "ownGeneratedAt": "2026-12-29T04:12:45Z",
    "ownBuildTime": null,
    "ownBuildTimeFrom": null,
    "carriedFrom": null,
@@ -735,15 +736,15 @@
    "subset": false,
    "subsetNote": null,
    "evidence": [
-    "data/stats.json 自带 upstream_commit=f47ddcde、synced_at=2026-12-28T02:06:47Z、entries=786（35 节）",
+    "data/stats.json 自带 upstream_commit=f47ddcde、synced_at=2026-12-29T04:12:45Z、entries=786（35 节）",
     "产物文件：data/stats.json",
-    "仓库最后提交 2026-12-28T02:06",
+    "仓库最后提交 2026-12-29T04:12",
     "该条数首次出现在上游是 a4dd5a87（2026-12-26 14:22）"
    ],
    "ownVersionDate": "2026-12-26 14:32:47 +0800",
    "lagEntries": 0,
    "lagEntriesFrom": 786,
-   "lagDays": 0,
+   "lagDays": 3.2,
    "lagDaysFrom": "count-first-seen",
    "status": "sync"
   },
@@ -782,7 +783,7 @@
    "ownVersionDate": null,
    "lagEntries": 110,
    "lagEntriesFrom": 676,
-   "lagDays": 77.8,
+   "lagDays": 81,
    "lagDaysFrom": "count-first-seen",
    "status": "lag"
   },
@@ -837,7 +838,7 @@
    "ownVersionDate": "2026-12-26 14:32:47 +0800",
    "lagEntries": 0,
    "lagEntriesFrom": 786,
-   "lagDays": 0,
+   "lagDays": 3.2,
    "lagDaysFrom": "提交信息里写明的上游 commit",
    "status": "sync"
   },
@@ -881,7 +882,7 @@
    "status": "subset",
    "lagEntries": null,
    "lagEntriesFrom": null,
-   "lagDays": 66.3,
+   "lagDays": 69.5,
    "lagDaysFrom": "上游 衍生项目.md 写明的内容版本日期"
   },
   {
@@ -925,7 +926,7 @@
    "ownVersionDate": null,
    "lagEntries": 14,
    "lagEntriesFrom": 772,
-   "lagDays": 52,
+   "lagDays": 55.2,
    "lagDaysFrom": "count-first-seen",
    "status": "lag"
   },
@@ -967,7 +968,7 @@
    "ownVersionDate": null,
    "lagEntries": 1,
    "lagEntriesFrom": 785,
-   "lagDays": 27,
+   "lagDays": 30.2,
    "lagDaysFrom": "count-first-seen",
    "status": "lag"
   },
@@ -1083,7 +1084,7 @@
    "ownVersionDate": null,
    "lagEntries": 19,
    "lagEntriesFrom": 767,
-   "lagDays": 68.1,
+   "lagDays": 71.3,
    "lagDaysFrom": "count-first-seen",
    "status": "lag"
   },
@@ -1125,7 +1126,7 @@
    "ownVersionDate": null,
    "lagEntries": 19,
    "lagEntriesFrom": 767,
-   "lagDays": 68.1,
+   "lagDays": 71.3,
    "lagDaysFrom": "count-first-seen",
    "status": "lag"
   }
