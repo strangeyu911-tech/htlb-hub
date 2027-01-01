@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T00:31:12.132Z",
+ "generatedAt": "2027-01-01T00:38:19.219Z",
  "definition": "条目数 = book/*.md 里的 ### 标题数（上游 tools/sync-stats.mjs 官方口径）；实际条数优先取该项目自己的产物文件，其次 sitemap/页面自述。",
  "upstream": {
   "repo": "eternity4719/HowToLiveBetter",
@@ -20,15 +20,15 @@
  "stats": {
   "total": 26,
   "measured": 20,
-  "carried": 2,
+  "carried": 1,
   "withOwnVersion": 7,
   "runtime": 2,
   "subset": 1,
   "sync": 5,
   "lagging": 15,
   "unknown": 3,
-  "highConfidence": 21,
-  "hasSitemapLastmod": 4
+  "highConfidence": 22,
+  "hasSitemapLastmod": 5
  },
  "projects": [
   {
@@ -246,7 +246,7 @@
     "产物文件：sync/fingerprint.json",
     "sitemap（/sitemap.xml）：836 个 URL，lastmod 最新 2026-12-30（共 836 个 lastmod，已取最大值）",
     "页面文案自述 786 条（全文出现的其他数字：786 / 123）—— 仅作交叉参考，不是实测",
-    "仓库最后提交 2026-12-30T11:40",
+    "仓库最后提交 2026-12-31T02:56",
     "该条数首次出现在上游是 a4dd5a87（2026-12-26 14:22）",
     "该站自己的 lastmod 最新到 2026-12-30 → 「内容时间」以此为准"
    ],
@@ -362,7 +362,7 @@
    "ownGeneratedAt": null,
    "ownBuildTime": null,
    "ownBuildTimeFrom": null,
-   "carriedFrom": "2026-12-30T00:40:20.979Z",
+   "carriedFrom": "2026-12-31T00:31:12.132Z",
    "sitemapLastmod": null,
    "sitemapLastmodCount": null,
    "sitemapUrls": null,
@@ -373,7 +373,7 @@
    "evidence": [
     "data/home.json 取不到: HTTP 403",
     "页面取不到: HTTP 403",
-    "⚠️ 本轮探针被挡（WAF / 网络），**沿用上次实测值 772 条**（来自 2026-12-30T00:40:20 那次运行）",
+    "⚠️ 本轮探针被挡（WAF / 网络），**沿用上次实测值 772 条**（来自 2026-12-31T00:31:12 那次运行）",
     "该条数首次出现在上游是 d2de3fc8（2026-11-04 14:29）"
    ],
    "ownVersionDate": null,
@@ -432,12 +432,12 @@
    "author": "fantadust",
    "url": "https://life.hcju.com/",
    "ghRepo": null,
-   "method": "page",
+   "method": "artifact",
    "actualEntries": 767,
    "selfDeclared": 677,
    "selfDeclaredFrom": "页面文案首个「N 条」",
-   "basis": "carried",
-   "confidence": "medium",
+   "basis": "measured",
+   "confidence": "high",
    "pageCounts": [
     677,
     786
@@ -447,25 +447,26 @@
    "ownGeneratedAt": null,
    "ownBuildTime": null,
    "ownBuildTimeFrom": null,
-   "carriedFrom": "2026-12-30T00:40:20.979Z",
-   "sitemapLastmod": null,
+   "carriedFrom": null,
+   "sitemapLastmod": "2026-10-24",
    "sitemapLastmodCount": null,
-   "sitemapUrls": null,
+   "sitemapUrls": 2159,
    "contentMatch": null,
    "runtimeFetch": false,
    "subset": false,
    "subsetNote": null,
    "evidence": [
-    "sitemap.xml 取不到: HTTP 0",
+    "sitemap.xml 共 2159 个 URL（含 6 个语言版 + 中文原文）；中文原文不带语言前缀，其中逐条页 /<主题>/<slug> 共 776 个，扣除 /guides/* 的 9 个说明页 = **767 条**",
+    "中文原文一级主题 34 个，与上游 34 节吻合",
     "页面文案自述 677 条（全文出现的其他数字：677 / 786）—— 仅作交叉参考，不是实测",
-    "⚠️ 本轮探针被挡（WAF / 网络），**沿用上次实测值 767 条**（来自 2026-12-30T00:40:20 那次运行）",
-    "该条数首次出现在上游是 f38cb6ae（2026-10-19 12:55）"
+    "该条数首次出现在上游是 f38cb6ae（2026-10-19 12:55）",
+    "该站自己的 lastmod 最新到 2026-10-24 → 「内容时间」以此为准"
    ],
    "ownVersionDate": null,
    "lagEntries": 19,
    "lagEntriesFrom": 767,
-   "lagDays": 71.3,
-   "lagDaysFrom": "count-first-seen",
+   "lagDays": 66.5,
+   "lagDaysFrom": "sitemap-lastmod",
    "status": "lag"
   },
   {
@@ -720,9 +721,9 @@
    "basis": "measured",
    "confidence": "high",
    "pageCounts": [],
-   "ownVersion": "f815023febc29efecb7e128aa744b50437d8b2f7",
-   "ownVersionShort": "f815023f",
-   "ownGeneratedAt": "2026-12-30T02:40:06Z",
+   "ownVersion": "04fd0e66d6754f4131a66c0e23b89d4b2b8bd2e2",
+   "ownVersionShort": "04fd0e66",
+   "ownGeneratedAt": "2026-12-31T02:37:15Z",
    "ownBuildTime": null,
    "ownBuildTimeFrom": null,
    "carriedFrom": null,
@@ -734,12 +735,12 @@
    "subset": false,
    "subsetNote": null,
    "evidence": [
-    "data/stats.json 自带 upstream_commit=f815023f、synced_at=2026-12-30T02:40:06Z、entries=786（35 节）",
+    "data/stats.json 自带 upstream_commit=04fd0e66、synced_at=2026-12-31T02:37:15Z、entries=786（35 节）",
     "产物文件：data/stats.json",
-    "仓库最后提交 2026-12-30T02:40",
+    "仓库最后提交 2026-12-31T02:37",
     "该条数首次出现在上游是 a4dd5a87（2026-12-26 14:22）"
    ],
-   "ownVersionDate": "2026-12-29 20:15:52 +0800",
+   "ownVersionDate": "2026-12-30 11:35:36 +0800",
    "lagEntries": 0,
    "lagEntriesFrom": 786,
    "lagDays": 3.2,
@@ -809,10 +810,10 @@
     238,
     2719
    ],
-   "ownVersion": "f815023",
-   "ownVersionShort": "f815023",
+   "ownVersion": "04fd0e6",
+   "ownVersionShort": "04fd0e6",
    "ownGeneratedAt": null,
-   "ownBuildTime": "2026-12-29 20:15:52 +0800",
+   "ownBuildTime": "2026-12-30 11:35:36 +0800",
    "ownBuildTimeFrom": "提交信息里写明的上游 commit",
    "carriedFrom": null,
    "sitemapLastmod": null,
@@ -825,15 +826,15 @@
    "evidence": [
     "读它仓库里的 index.html（1.9 MB 单文件），按 build.py 的 render_entry() 口径数 <article class=\"card\"> 得 786 条",
     "页面内置计数器写「786 / 786 条」→ 与逐条实测完全一致，两条独立信号闭环",
-    "它最新一次重建的提交信息写明「按上游 f815023 重新生成」→ 内容时间可精确对到上游某次提交",
+    "它最新一次重建的提交信息写明「按上游 04fd0e6 重新生成」→ 内容时间可精确对到上游某次提交",
     "它每天北京时间 06:00 由 GitHub Actions 自动拉上游重建 → 落后量取决于当天上游有没有新提交",
     "产物文件：index.html",
     "页面文案自述 786 条（全文出现的其他数字：786 / 102 / 285 / 500 / 5000 / 705 / 493 / 238 / 2719）—— 仅作交叉参考，不是实测",
-    "仓库最后提交 2026-12-30T02:18",
+    "仓库最后提交 2026-12-31T02:00",
     "该条数首次出现在上游是 a4dd5a87（2026-12-26 14:22）",
-    "站点自己的构建/修订时间 2026-12-29 20:15（来源：提交信息里写明的上游 commit）→ 「内容时间」以此为准"
+    "站点自己的构建/修订时间 2026-12-30 11:35（来源：提交信息里写明的上游 commit）→ 「内容时间」以此为准"
    ],
-   "ownVersionDate": "2026-12-29 20:15:52 +0800",
+   "ownVersionDate": "2026-12-30 11:35:36 +0800",
    "lagEntries": 0,
    "lagEntriesFrom": 786,
    "lagDays": 0,
