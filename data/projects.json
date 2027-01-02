@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T00:38:19.321Z",
+ "generatedAt": "2027-01-02T00:44:57.785Z",
  "upstream": {
   "repo": "eternity4719/HowToLiveBetter",
   "readmeRaw": "https://raw.githubusercontent.com/eternity4719/HowToLiveBetter/main/README.md",
@@ -151,14 +151,14 @@
    "ownVersionShort": "04fd0e66",
    "ownVersionDate": "2026-12-30 11:35:36 +0800",
    "ownGeneratedAt": null,
-   "sitemapLastmod": "2026-12-30T00:00:00.000Z",
+   "sitemapLastmod": "2027-01-01T00:00:00.000Z",
    "sitemapUrls": 836,
    "carriedFrom": null,
    "evidence": [
     "sync/fingerprint.json 自带 commit=04fd0e66、count=786，另有逐条哈希 786 条",
     "仓库同时带 tools/check_drift.py 与 tools/check_verbatim.py —— 该项目自带上游漂移检测与逐字校验",
     "产物文件：sync/fingerprint.json",
-    "sitemap（/sitemap.xml）：836 个 URL，lastmod 最新 2026-12-30（共 836 个 lastmod，已取最大值）",
+    "sitemap（/sitemap.xml）：836 个 URL，lastmod 最新 2027-01-01（共 836 个 lastmod，已取最大值）",
     "页面文案自述 786 条（全文出现的其他数字：786 / 123）—— 仅作交叉参考，不是实测"
    ],
    "ok": 3,
@@ -340,14 +340,14 @@
    "ownVersion": "04fd0e66d6754f4131a66c0e23b89d4b2b8bd2e2",
    "ownVersionShort": "04fd0e66",
    "ownVersionDate": "2026-12-30 11:35:36 +0800",
-   "ownGeneratedAt": "2026-12-31T02:37:15Z",
+   "ownGeneratedAt": "2027-01-01T02:42:28Z",
    "sitemapLastmod": null,
    "sitemapUrls": null,
    "carriedFrom": null,
    "evidence": [
-    "data/stats.json 自带 upstream_commit=04fd0e66、synced_at=2026-12-31T02:37:15Z、entries=786（35 节）",
+    "data/stats.json 自带 upstream_commit=04fd0e66、synced_at=2027-01-01T02:42:28Z、entries=786（35 节）",
     "产物文件：data/stats.json",
-    "仓库最后提交 2026-12-31T02:37",
+    "仓库最后提交 2027-01-01T02:42",
     "该条数首次出现在上游是 a4dd5a87（2026-12-26 14:22）"
    ],
    "ok": 2,
@@ -532,11 +532,11 @@
    "ownGeneratedAt": null,
    "sitemapLastmod": null,
    "sitemapUrls": null,
-   "carriedFrom": "2026-12-31T00:31:12.132Z",
+   "carriedFrom": "2027-01-01T00:38:19.219Z",
    "evidence": [
     "data/home.json 取不到: HTTP 403",
     "页面取不到: HTTP 403",
-    "⚠️ 本轮探针被挡（WAF / 网络），**沿用上次实测值 772 条**（来自 2026-12-31T00:31:12 那次运行）",
+    "⚠️ 本轮探针被挡（WAF / 网络），**沿用上次实测值 772 条**（来自 2027-01-01T00:38:19 那次运行）",
     "该条数首次出现在上游是 d2de3fc8（2026-11-04 14:29）"
    ],
    "ok": 0,
